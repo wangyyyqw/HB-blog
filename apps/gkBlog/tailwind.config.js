@@ -17,8 +17,8 @@ module.exports = {
       },
       colors: {
         divider: {
-          light: colors.slate[200],
-          dark: colors.slate[800],
+          light: "#e2e8f0",
+          dark: "#1e293b",
         },
       },
       animation: {

@@ -28,7 +28,25 @@ interface PostFooterProps {
 }
 
 function PostFooter({ tags, category }: PostFooterProps) {
-  return null;
+  if (!tags?.length && !category) return null;
+
+  return (
+    <div className="mt-8 flex flex-wrap items-center gap-3">
+      {category && (
+        <Link
+          href={`/blog/category/${category}`}
+          className="bg-accent-600 text-accent-200 inline-flex h-7 items-center gap-1 rounded-full px-3 text-sm font-semibold"
+        >
+          {category}
+        </Link>
+      )}
+      {tags?.map((tag) => (
+        <Chip key={tag} href={`/blog/tag/${tag}`}>
+          #{tag}
+        </Chip>
+      ))}
+    </div>
+  );
 }
 
 export default PostFooter;

@@ -1,5 +1,7 @@
 import dayjs from "@/utils/dayjs";
 
+import { getBaseUrl } from "@/helpers/url";
+
 import type { TPostFrontMatter, TPostOgImage } from "@/types";
 
 export function formatDate(date: string): string {
@@ -56,14 +58,12 @@ export const formatLang = (lang: TPostFrontMatter["lang"]) => {
 
 export const formatNumber = (number: number): string => number.toLocaleString();
 
-export const getPostOgImageUrl = (data: TPostOgImage) =>
-  // 在静态导出模式下，API 调用被禁用，返回默认图片
-  ({
-    default: "/default-og-image.png",
-    "16/9": "/default-og-image.png",
-    "4/3": "/default-og-image.png",
-    "1/1": "/default-og-image.png",
-  });
+export const getPostOgImageUrl = (data: TPostOgImage) => ({
+  default: "/default-og-image.png",
+  "16/9": "/default-og-image.png",
+  "4/3": "/default-og-image.png",
+  "1/1": "/default-og-image.png",
+});
 
 export const getPostStructuredData = ({
   title,
@@ -85,9 +85,9 @@ export const getPostStructuredData = ({
   author: [
     {
       "@type": "Person",
-      name: "蠢卷栖萤",
-      jobTitle: "图书爱好者",
-      url: "https://example.com/",
+      name: process.env.NEXT_PUBLIC_SITE_AUTHOR || "Author",
+      jobTitle: process.env.NEXT_PUBLIC_SITE_AUTHOR_JOB || "Blogger",
+      url: getBaseUrl(),
     },
   ],
 });

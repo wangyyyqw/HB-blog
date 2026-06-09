@@ -52,9 +52,9 @@ const styles: Record<string, CSSProperties> = {
     borderRadius: 100,
     backgroundColor: "#dbeafe",
     color: "#2563eb",
+    display: "flex",
     fontSize: 20,
     fontWeight: 800,
-    display: "flex",
     height: 48,
     marginRight: 16,
     paddingLeft: 16,
@@ -62,7 +62,9 @@ const styles: Record<string, CSSProperties> = {
   },
   tagHash: {
     color: "#60a5fa",
-    marginRight: 4,
+  },
+  tagName: {
+    marginLeft: 4,
   },
   author: {
     alignItems: "center",
@@ -136,7 +138,7 @@ export function PostOgImage({
             {tags.slice(0, 3).map((tag) => (
               <div style={styles.tag} key={tag}>
                 <div style={styles.tagHash}>#</div>
-                <div style={styles.tagTitle}>{tag}</div>
+                <div style={styles.tagName}>{tag}</div>
               </div>
             ))}
           </div>

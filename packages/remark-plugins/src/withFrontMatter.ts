@@ -31,8 +31,7 @@ const validate = (schema, data) => {
     if (err instanceof z.ZodError) {
       throw new Error(JSON.stringify(err.issues, null, 2));
     }
-
-    return null;
+    throw err;
   }
 };
 

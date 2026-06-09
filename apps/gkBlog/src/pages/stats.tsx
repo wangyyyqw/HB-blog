@@ -21,6 +21,7 @@ export const getStaticProps: GetStaticProps = async () => {
     posts.reduce(
       (acc, post) => {
         const year = new Date(post.date).getFullYear().toString();
+        if (year === "NaN") return;
         acc[year] = (acc[year] || 0) + 1;
         return acc;
       },
@@ -32,6 +33,7 @@ export const getStaticProps: GetStaticProps = async () => {
     posts.reduce(
       (acc, post) => {
         const { category } = post;
+        if (!category) return acc;
         acc[category] = (acc[category] || 0) + 1;
         return acc;
       },

@@ -48,6 +48,11 @@ function Callout({
       };
       break;
     default:
+      data = {
+        title: "Note",
+        icon: <NoteIcon />,
+        modifier: "",
+      };
   }
 
   return (

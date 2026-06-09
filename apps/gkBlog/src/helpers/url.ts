@@ -1,4 +1,5 @@
-export const getBaseUrl = () => "https://example.com";
+export const getBaseUrl = () =>
+  process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
 export const getParams = (
   obj: Record<string, string | Array<string> | undefined>
 ) =>

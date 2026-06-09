@@ -13,7 +13,7 @@ const parseBoolean = (value: string): boolean => {
     return false;
   }
 
-  return true;
+  return false;
 };
 
 export type PreProps = DetailedHTMLProps<

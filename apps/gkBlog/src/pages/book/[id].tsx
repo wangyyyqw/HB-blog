@@ -69,6 +69,10 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
   const id = params?.id as string;
   let book: MediaData | null = null;
 
+  if (!id) {
+    return { notFound: true };
+  }
+
   if (id.startsWith("book-")) {
     const bookNumber = parseInt(id.replace("book-", ""), 10);
     const sampleBook: MediaData = {

@@ -38,8 +38,8 @@ function Head({
 
       {/* twitter card */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@your_handle" />
-      <meta name="twitter:creator" content="@your_handle" />
+      <meta name="twitter:site" content={`@${process.env.NEXT_PUBLIC_TWITTER_HANDLE || "your_handle"}`} />
+      <meta name="twitter:creator" content={`@${process.env.NEXT_PUBLIC_TWITTER_HANDLE || "your_handle"}`} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
