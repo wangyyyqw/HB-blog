@@ -8,6 +8,7 @@ interface HeadProps {
   ogImage: string;
   overrideTitle?: boolean;
   structuredData?: string;
+  noindex?: boolean;
 }
 
 function Head({
@@ -16,10 +17,11 @@ function Head({
   ogImage,
   overrideTitle = false,
   structuredData = "",
+  noindex = false,
 }: HeadProps) {
   const currentUrl = useCurrentUrl();
 
-  const htmlTitle = overrideTitle ? title : `${title} — 蠢卷栖萤`;
+  const htmlTitle = overrideTitle ? title : `${title} — ${process.env.NEXT_PUBLIC_SITE_NAME || "HB Blog"}`;
 
   return (
     <NextHead>
@@ -29,6 +31,7 @@ function Head({
 
       {/* seo */}
       <link rel="canonical" href={currentUrl} />
+      {noindex ? <meta name="robots" content="noindex" /> : null}
 
       {/* og image */}
       <meta property="og:image" content={ogImage} />
@@ -38,8 +41,12 @@ function Head({
 
       {/* twitter card */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content={`@${process.env.NEXT_PUBLIC_TWITTER_HANDLE || "your_handle"}`} />
-      <meta name="twitter:creator" content={`@${process.env.NEXT_PUBLIC_TWITTER_HANDLE || "your_handle"}`} />
+      {process.env.NEXT_PUBLIC_TWITTER_HANDLE && (
+        <>
+          <meta name="twitter:site" content={process.env.NEXT_PUBLIC_TWITTER_HANDLE} />
+          <meta name="twitter:creator" content={process.env.NEXT_PUBLIC_TWITTER_HANDLE} />
+        </>
+      )}
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />

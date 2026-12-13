@@ -1,6 +1,172 @@
-@tailwind base;
-
 @layer base {
+  :root {
+    /* ========================================
+       字体系统 —— 报刊三重奏
+       display: 高对比可变衬线，用于报头与大标题
+       serif:   中文正文，长文阅读
+       label:   等宽体，用于刊号、日期、栏目标签（全大写字距）
+       ======================================== */
+    --font-display: "Fraunces", var(--font-serif);
+    --font-sans: "PlusJakartaSans", "PingFang SC", "Hiragino Sans GB",
+      "Noto Sans SC", "Microsoft YaHei", -apple-system, sans-serif;
+    --font-serif: "Source Han Serif SC", "Source Han Serif CN",
+      "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun",
+      Georgia, serif;
+    --font-label: "IBM Plex Mono", "JetBrains Mono", "SF Mono", ui-monospace,
+      monospace;
+    --font-mono: "IBM Plex Mono", "JetBrains Mono", "SF Mono", monospace;
+
+    /* ========================================
+       色彩系统 —— 新闻纸与油墨
+       ======================================== */
+    /* 纸张：未漂白的新闻纸，略带灰黄 */
+    --color-bg-primary: #F2EEE3;
+    --color-bg-secondary: #EDE8DA;
+    --color-bg-tertiary: #E4DDCB;
+    --color-bg-elevated: #FBF9F2;
+
+    /* 油墨：接近纯黑但偏暖，模拟印刷黑 */
+    --color-text-primary: #14100B;
+    --color-text-secondary: #33291E;
+    --color-text-tertiary: #5E5245;
+    --color-text-muted: #6F6355;
+
+    /* 朱红：单一强调色，只用于关键处，形成印刷套色感 */
+    --color-accent: #C0341D;
+    --color-accent-hover: #9B2413;
+    --color-accent-subtle: #F7E7E0;
+    --color-accent-muted: #E3B7AA;
+
+    /* 规则线：报纸的骨架 */
+    --color-border: #CFC5AF;
+    --color-border-subtle: #DED6C4;
+    --color-border-strong: #14100B;
+
+    --color-success: #4A6B3D;
+    --color-error: #A32A18;
+    --color-warning: #96701C;
+    /* 微信读书评分：品牌蓝，与豆瓣橙角标区分 */
+    --color-weread: #2E74D8;
+
+    /* 报刊专用语义令牌 */
+    --color-ink: #14100B;
+    --color-paper: #FBF9F2;
+    --rule-hairline: 1px solid var(--color-border);
+    --rule-medium: 2px solid var(--color-ink);
+    --rule-thick: 4px solid var(--color-ink);
+
+    /* ========================================
+       阴影 —— 印刷品不发光，只有纸张的物理投影
+       ======================================== */
+    --shadow-xs: none;
+    --shadow-sm: 1px 1px 0 rgba(20, 16, 11, 0.08);
+    --shadow-md: 2px 2px 0 rgba(20, 16, 11, 0.1);
+    --shadow-lg: 4px 4px 0 rgba(20, 16, 11, 0.12);
+    --shadow-xl: 8px 8px 0 rgba(20, 16, 11, 0.14);
+    /* 硬投影：野兽派叠印效果，用于强调卡片 */
+    --shadow-press: 5px 5px 0 var(--color-ink);
+
+    --glass-bg: rgba(242, 238, 227, 0.86);
+    --glass-border: var(--color-ink);
+    --glass-blur: 10px;
+
+    /* ========================================
+       圆角 —— 印刷品没有圆角
+       ======================================== */
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-2xl: 0px;
+    /* 唯一的例外：头像等真实圆形物件 */
+    --radius-full: 9999px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-24: 96px;
+
+    --content-width: 68ch;
+    --content-width-wide: 82ch;
+    --content-width-full: 100%;
+    /* 报纸版面宽度 */
+    --broadsheet-width: 1180px;
+
+    --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-theme: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* ========================================
+       纸张质感 —— 网点印刷纹理
+       半色调网点 + 纤维噪点，极低不透明度
+       ======================================== */
+    --bg-texture:
+      radial-gradient(
+        circle at center,
+        rgba(20, 16, 11, 0.045) 0.6px,
+        transparent 0.7px
+      );
+    --bg-texture-size: 4px 4px;
+  }
+
+  .dark {
+    /* 暗色：油墨反转，深墨纸上印浅色 */
+    --color-bg-primary: #14120E;
+    --color-bg-secondary: #1B1813;
+    --color-bg-tertiary: #262118;
+    --color-bg-elevated: #1F1B15;
+
+    --color-text-primary: #F4EFE3;
+    --color-text-secondary: #CFC5B3;
+    --color-text-tertiary: #9A8F7E;
+    --color-text-muted: #938775;
+
+    --color-accent: #E4674A;
+    --color-accent-hover: #F28A70;
+    --color-accent-subtle: #2E1A14;
+    --color-accent-muted: #5A2B1E;
+
+    --color-border: #3A3327;
+    --color-border-subtle: #2A251C;
+    --color-border-strong: #F4EFE3;
+
+    --color-success: #7A9C68;
+    --color-error: #D9705A;
+    --color-warning: #C9A250;
+    /* 暗色下微信读书蓝提亮一档，保持角标可读性 */
+    --color-weread: #5B9BE5;
+
+    --color-ink: #F4EFE3;
+    --color-paper: #1F1B15;
+    --rule-medium: 2px solid var(--color-ink);
+    --rule-thick: 4px solid var(--color-ink);
+
+    --shadow-xs: none;
+    --shadow-sm: 1px 1px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 2px 2px 0 rgba(0, 0, 0, 0.55);
+    --shadow-lg: 4px 4px 0 rgba(0, 0, 0, 0.6);
+    --shadow-xl: 8px 8px 0 rgba(0, 0, 0, 0.65);
+    --shadow-press: 5px 5px 0 var(--color-ink);
+
+    --glass-bg: rgba(20, 18, 14, 0.86);
+    --glass-border: var(--color-ink);
+
+    --bg-texture:
+      radial-gradient(
+        circle at center,
+        rgba(244, 239, 227, 0.04) 0.6px,
+        transparent 0.7px
+      );
+  }
+
   html {
     -webkit-tap-highlight-color: transparent;
     scrollbar-gutter: stable;
@@ -15,8 +181,13 @@
   }
 
   #__root {
-    @apply flex flex-col;
-    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    @apply flex min-h-full flex-col overflow-x-clip;
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    transition:
+      background-color var(--transition-theme),
+      color var(--transition-theme);
   }
 
   main {
@@ -24,42 +195,328 @@
   }
 
   body {
-    @apply bg-[#fdfbf7] text-slate-800;
-    @apply dark:bg-[#0c1117] dark:text-slate-300 dark:[color-scheme:dark];
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-secondary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color var(--transition-theme),
+      color var(--transition-theme);
   }
 
-  .dark body {
-    /* dark mode background */
+  /* 标题统一走报头衬线体，紧排 */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-optical-sizing: auto;
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+  }
+
+  h5,
+  h6 {
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .prose,
+  .article-content {
+    font-family: var(--font-serif);
+    line-height: 1.9;
   }
 
   :focus-visible {
-    @apply ring-emerald-400 relative rounded-xl outline-none ring-2;
+    @apply relative outline-none;
+    box-shadow: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-accent);
+    border-radius: 0;
   }
 
   ::selection {
-    @apply bg-rose-200/60 text-rose-900;
-    @apply dark:bg-rose-900/30 dark:text-rose-100;
+    background-color: var(--color-accent);
+    color: var(--color-paper);
   }
 
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
   }
 
-  @keyframes spin-slow {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 
-  .animate-spin-slow {
-    animation: spin-slow 20s linear infinite;
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-tertiary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-text-muted);
+    border: 2px solid var(--color-bg-tertiary);
+    border-radius: 0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink);
+  }
+
+  /* 链接：报刊式下划线，hover 时油墨加重 */
+  a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition:
+      color var(--transition-fast),
+      text-decoration-color var(--transition-fast);
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* 暗色下图片略降亮度，模拟低光阅读 */
+  .dark img:not([src*="/qrcode/"]) {
+    filter: brightness(0.86) saturate(0.85);
+  }
+
+  .dark img.dark-mode-no-dim {
+    filter: none;
+  }
+
+  hr {
+    border: none;
+    border-top: var(--rule-medium);
+    margin: var(--space-8) 0;
+  }
+}
+
+/* ========================================
+   报刊排版工具类
+   ======================================== */
+
+/* 刊号 / 栏目标签：等宽全大写宽字距 */
+.kicker {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-feature-settings: "tnum";
+}
+
+.kicker--accent {
+  color: var(--color-accent);
+}
+
+.kicker--ink {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* 期刊序号：大号衬线数字，作为列表视觉锚点 */
+.serial {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  color: var(--color-text-primary);
+  opacity: 0.16;
+  transition:
+    opacity var(--transition-base),
+    color var(--transition-base);
+}
+
+/* 粗规则线：报纸骨架 */
+.rule-thick {
+  border: none;
+  border-top: var(--rule-thick);
+  margin: 0;
+}
+
+.rule-medium {
+  border: none;
+  border-top: var(--rule-medium);
+  margin: 0;
+}
+
+.rule-hairline {
+  border: none;
+  border-top: var(--rule-hairline);
+  margin: 0;
+}
+
+/* 首字下沉：文章正文第一段 */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.6em;
+  font-weight: 700;
+  line-height: 0.82;
+  margin: 0.06em 0.08em 0 0;
+  color: var(--color-accent);
+}
+
+/* 多栏文本：报纸分栏 */
+.text-columns {
+  column-gap: var(--space-8);
+  column-rule: var(--rule-hairline);
+}
+
+@media (min-width: 1024px) {
+  .text-columns--2 {
+    column-count: 2;
+  }
+}
+
+/* ========================================
+   动画系统 —— 报纸铺开式入场
+   ======================================== */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* 规则线从左向右铺开，像印刷机推过纸面 */
+@keyframes rule-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 250ms ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-rule-sweep {
+  transform-origin: left center;
+  animation: rule-sweep 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-transition-shell {
+  animation: fade-in-up 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ========================================
+   站点外壳 —— 新闻纸底与网点纹理
+   ======================================== */
+
+.site-shell {
+  isolation: isolate;
+  position: relative;
+  min-height: 100vh;
+}
+
+.site-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.site-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--color-bg-primary);
+  background-image: var(--bg-texture);
+  background-size: var(--bg-texture-size, 4px 4px);
+  transition: background-color var(--transition-theme);
+}
+
+/* ========================================
+   无障碍 —— 减少动画
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .page-transition-shell,
+  .animate-rule-sweep {
+    animation: none;
+  }
+
+  .animate-rule-sweep {
+    transform: none;
+  }
+
+  /* 减少动效时，标题与列表直接呈现在最终位置。 */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }

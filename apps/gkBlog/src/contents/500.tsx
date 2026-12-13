@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import Link from "next/link";
 
 function Error500Contents() {
   return (
@@ -7,19 +8,32 @@ function Error500Contents() {
         "background-grid flex h-full items-center justify-center"
       )}
     >
-      <div
-        className={clsx(
-          "content-wrapper text-center text-slate-600",
-          "dark:text-slate-400"
-        )}
-      >
-        <h1 className={clsx("py-12 text-center")}>
-          <div className={clsx("mb-3 text-8xl font-extrabold")}>500</div>
-          <div className={clsx("text-2xl")}>
-            {" "}
-            服务器错误，请耐心等待服务器同步{" "}
-          </div>
+      <div className="content-wrapper py-20 text-center">
+        <p className="kicker kicker--accent mb-6">Error · 500</p>
+        <h1
+          className="font-display text-8xl font-bold leading-none tracking-[-0.04em] md:text-9xl"
+          style={{ color: "var(--color-text-primary)" }}
+        >
+          500
         </h1>
+        <div className="rule-medium mx-auto mt-8 max-w-[120px]" />
+        <p
+          className="mt-8 font-serif text-lg"
+          style={{ color: "var(--color-text-secondary)" }}
+        >
+          服务器错误，请耐心等待服务器同步
+        </p>
+        <p
+          className="mt-2 text-sm"
+          style={{ color: "var(--color-text-muted)" }}
+        >
+          印刷机暂时卡纸了，请稍后再试。
+        </p>
+        <div className="mt-10">
+          <Link href="/" className="btn btn--primary">
+            返回首页
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -1,74 +1,37 @@
-import clsx from "clsx";
 import { m, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import Link from "next/link";
 
-const animation = {
-  hide: {
-    x: -16,
-    opacity: 0,
-  },
-  show: {
-    x: 0,
-    opacity: 1,
-  },
-};
+import { ChevronRightIcon } from "@/components/Icons";
 
-// ButtonResume 已移除，关于我链接已移到导航栏中
+/**
+ * 报头下方的行动按钮行
+ *
+ * 两个活字印刷风格按钮，硬边硬投影。
+ * CTA 区段上方以规则线与报头内容分隔。
+ */
+function HeaderCta() {
+  const prefersReducedMotion = useReducedMotion();
 
-interface HeaderCtaProps {
-  isFree?: boolean;
-  isFreeAnimationDuration?: number;
-}
-
-function HeaderCta({
-  isFree = true,
-  isFreeAnimationDuration = 4,
-}: HeaderCtaProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const [isAvailableVisible, setIsAvailableVisible] = useState(true);
-
-  useEffect(() => {
-    setIsAvailableVisible(true);
-  }, []);
-
-  let isFreeVariants = {
-    hide: {
-      x: 0,
-      opacity: 1,
-    },
-    show: {
-      x: -48,
-      opacity: 0,
-    },
-  };
-
-  if (shouldReduceMotion) {
-    isFreeVariants = {
-      hide: {
-        x: 0,
-        opacity: 1,
-      },
-      show: {
-        x: 0,
-        opacity: 0,
-      },
-    };
-  }
+  const motionProps = prefersReducedMotion
+    ? { initial: {}, animate: {} }
+    : {
+        initial: { y: 12 },
+        animate: { y: 0 },
+        transition: { duration: 0.45, delay: 0.32, ease: [0.22, 1, 0.36, 1] },
+      };
 
   return (
-    <m.div className={clsx("flex gap-2")} initial="hide" animate="show">
-      {isAvailableVisible ? (
-        <m.div
-          variants={animation}
-          transition={{ delay: 2.8 }}
-          className={clsx("relative z-10")}
-        >
-          {/* AvailableForHire组件已移除 */}
-          {/* 关于我按钮已移至导航栏 */}
-        </m.div>
-      ) : (
-        <div>{/* 关于我按钮已移至导航栏 */}</div>
-      )}
+    <m.div {...motionProps} data-reveal className="pt-6">
+      <div className="rule-hairline mb-6" />
+      <div className="flex flex-wrap gap-3">
+        <Link href="/blog" className="btn btn--primary btn--lg">
+          浏览全部文章
+          <ChevronRightIcon className="h-3.5 w-3.5" />
+        </Link>
+        <Link href="/recommend" className="btn btn--outline btn--lg">
+          推荐资源
+        </Link>
+      </div>
     </m.div>
   );
 }

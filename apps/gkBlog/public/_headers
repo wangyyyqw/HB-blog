@@ -1,9 +1,52 @@
-# Static assets (JS/CSS/Images/Fonts) - Cache for 1 year
+# ========================================
+# 安全头 - 全站生效
+# ========================================
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()
+  X-XSS-Protection: 1; mode=block
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+# ========================================
+# 静态资源 - 1 年不可变缓存
+# ========================================
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
-/assets/*
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+/assets/images/*
   Cache-Control: public, max-age=31536000, immutable
 
-# HTML pages - Cache for 1 hour
-/*
+/assets/emojis/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/data/*
   Cache-Control: public, max-age=3600, must-revalidate
+
+# ========================================
+# HTML 页面 - 短缓存 + 重新验证（5 分钟）
+# ========================================
+/*.html
+  Cache-Control: public, max-age=300, must-revalidate
+
+/
+  Cache-Control: public, max-age=300, must-revalidate
+
+# ========================================
+# RSS 和 Sitemap
+# ========================================
+/rss.xml
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: application/rss+xml; charset=utf-8
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: application/xml; charset=utf-8

@@ -1,65 +1,438 @@
-/* Waline 评论区自定义样式 */
+/* Waline 评论区自定义样式 — 统一 CSS 变量体系 */
 
-:root {
-  --waline-theme-color: #a78bfa;
-  --waline-active-color: #8b5cf6;
-  --waline-font-size: 0.9375rem;
-  --waline-border-color: #e2e8f0;
+#gkblog-waline {
+  --waline-theme-color: var(--color-accent, #BF6B3A);
+  --waline-active-color: var(--color-accent-hover, #9A5028);
+  --waline-font-size: 0.95rem;
+  --waline-color: var(--color-text-primary, #2C2416);
+  --waline-bg-color: transparent;
+  --waline-bg-color-light: var(--color-bg-secondary, #FDF9F2);
+  --waline-bg-color-hover: var(--color-bg-tertiary, #F6F0E6);
+  --waline-border-color: var(--color-border, #E6DDD0);
+  --waline-disable-bg-color: var(--color-bg-tertiary, #F6F0E6);
+  --waline-disable-color: var(--color-text-muted, #A09488);
+  --waline-light-grey: var(--color-text-muted, #A09488);
+  --waline-dark-grey: var(--color-text-primary, #2C2416);
+  --waline-info-bg-color: var(--color-accent-subtle, #FFF5EB);
+  --waline-info-color: var(--color-text-tertiary, #7A7066);
+  --waline-warning-color: var(--color-error, #C2544A);
+  --waline-warning-bg-color: var(--color-accent-subtle, #FFF5EB);
   --waline-avatar-size: 2.5rem;
-}
-
-.dark {
-  --waline-bgcolor: transparent;
-  --waline-bgcolor-light: #1e293b;
-  --waline-bgcolor-hover: #334155;
-  --waline-color: #e2e8f0;
-  --waline-border-color: #334155;
-  --waline-disable-color: #475569;
-}
-
-/* 评论区容器 */
-#waline {
   --waline-border: 1px solid var(--waline-border-color);
+  --waline-box-shadow: none;
 }
 
-/* 评论卡片 */
-#waline .wl-cards .wl-card {
-  border-radius: 12px;
-  padding: 1rem;
-  transition: background-color 0.2s;
+.dark #gkblog-waline {
+  --waline-color: var(--color-text-primary, #EDE8E0);
+  --waline-bg-color: transparent;
+  --waline-bg-color-light: var(--color-bg-secondary, #24211C);
+  --waline-bg-color-hover: var(--color-bg-tertiary, #2E2A24);
+  --waline-border-color: var(--color-border, #302B24);
+  --waline-disable-bg-color: var(--color-bg-tertiary, #2E2A24);
+  --waline-disable-color: var(--color-text-muted, #787066);
+  --waline-light-grey: var(--color-text-muted, #787066);
+  --waline-dark-grey: var(--color-text-primary, #EDE8E0);
+  --waline-info-bg-color: var(--color-accent-subtle, #332820);
+  --waline-info-color: var(--color-text-tertiary, #9E968A);
+  --waline-warning-color: var(--color-error, #D07068);
+  --waline-warning-bg-color: var(--color-accent-subtle, #332820);
 }
 
-#waline .wl-cards .wl-card:hover {
-  background-color: rgba(167, 139, 250, 0.04);
+/* ========================================
+   基础重置
+   ======================================== */
+
+#gkblog-waline,
+#gkblog-waline [data-waline] {
+  position: relative;
 }
 
-.dark #waline .wl-cards .wl-card:hover {
-  background-color: rgba(167, 139, 250, 0.06);
+#gkblog-waline .wl-panel,
+#gkblog-waline .wl-preview,
+#gkblog-waline .wl-cards .wl-card,
+#gkblog-waline .wl-emoji-popup,
+#gkblog-waline .wl-gif-popup,
+#gkblog-waline .wl-btn,
+#gkblog-waline .wl-action {
+  box-sizing: border-box;
 }
 
-/* 输入框 */
-#waline .wl-editor {
-  border-radius: 12px;
-}
+/* ========================================
+   评论输入面板
+   ======================================== */
 
-/* 头像 */
-#waline .wl-user img {
-  border-radius: 50%;
-}
-
-/* 提交按钮 */
-#waline .wl-btn.primary {
-  border-radius: 8px;
-  transition: all 0.2s;
-}
-
-#waline .wl-btn.primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
-}
-
-/* 表情反应 */
-#waline .wl-reaction {
-  border-radius: 12px;
+#gkblog-waline .wl-panel {
+  width: 100%;
+  margin: 0;
   overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--waline-border-color);
+  background-color: var(--waline-bg-color-light);
+}
+
+#gkblog-waline .wl-header {
+  padding: 0;
+  border-bottom: 1px solid var(--waline-border-color);
+  background: transparent;
+}
+
+.dark #gkblog-waline .wl-header {
+  border-bottom-color: var(--waline-border-color);
+  background: transparent;
+}
+
+#gkblog-waline .wl-header-item {
+  min-height: 3rem;
+}
+
+#gkblog-waline .wl-header label {
+  min-width: auto;
+  padding: 0.75rem 0.25rem 0.75rem 0.85rem;
+  color: var(--waline-light-grey);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-align: left;
+}
+
+#gkblog-waline .wl-header input {
+  width: auto;
+  padding: 0.75rem 0.85rem 0.75rem 0.25rem;
+  color: var(--waline-color);
+  font-size: 0.78rem;
+}
+
+#gkblog-waline .wl-header input::placeholder {
+  color: var(--waline-light-grey);
+}
+
+#gkblog-waline .wl-editor {
+  width: calc(100% - 1rem);
+  min-height: 8.5rem;
+  margin: 0.5rem;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--waline-border-color);
+  border-radius: 6px;
+  background-color: var(--waline-bg-color);
+  color: var(--waline-color);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#gkblog-waline .wl-editor:focus,
+#gkblog-waline .wl-input:focus {
+  outline: none;
+  border-color: var(--waline-theme-color);
+  box-shadow: 0 0 0 2px var(--waline-info-bg-color);
+}
+
+/* ========================================
+   预览区
+   ======================================== */
+
+#gkblog-waline .wl-preview {
+  margin: 0 0.5rem 0.5rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 6px;
+  border: 1px dashed var(--waline-border-color);
+  background: var(--waline-bg-color-hover);
+}
+
+#gkblog-waline .wl-preview h4 {
+  margin: 0 0 0.35rem;
+  color: var(--waline-light-grey);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   底部工具栏
+   ======================================== */
+
+#gkblog-waline .wl-footer {
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0 0.5rem 0.65rem;
+}
+
+#gkblog-waline .wl-actions {
+  gap: 0.25rem;
+}
+
+#gkblog-waline .wl-action {
+  width: 1.85rem;
+  height: 1.85rem;
+  margin: 0;
+  border-radius: 6px;
+  color: var(--waline-light-grey);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#gkblog-waline .wl-action:hover {
+  background: var(--waline-info-bg-color);
+  color: var(--waline-theme-color);
+}
+
+/* ========================================
+   提交按钮
+   ======================================== */
+
+#gkblog-waline .wl-info {
+  gap: 0.6rem;
+}
+
+#gkblog-waline .wl-info .wl-text-number {
+  color: var(--waline-light-grey);
+  font-size: 0.72rem;
+}
+
+#gkblog-waline .wl-btn {
+  border-radius: 6px;
+  border: 1px solid var(--waline-border-color);
+  background: transparent;
+  color: var(--waline-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+#gkblog-waline .wl-btn:hover {
+  border-color: var(--waline-theme-color);
+  background: var(--waline-info-bg-color);
+}
+
+#gkblog-waline .wl-btn.primary {
+  border: 1px solid var(--waline-theme-color);
+  background-color: var(--waline-theme-color);
+  color: #fff;
+}
+
+#gkblog-waline .wl-btn.primary:hover,
+#gkblog-waline .wl-btn.primary:active {
+  background-color: var(--waline-active-color);
+  border-color: var(--waline-active-color);
+}
+
+/* ========================================
+   评论列表头 — 计数 + 排序
+   ======================================== */
+
+#gkblog-waline .wl-meta-head {
+  margin-bottom: 0.85rem;
+  padding: 0 0 0.1rem;
+  align-items: end;
+}
+
+#gkblog-waline .wl-count {
+  color: var(--waline-dark-grey);
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+}
+
+#gkblog-waline .wl-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+#gkblog-waline .wl-sort li {
+  position: relative;
+  color: var(--waline-light-grey);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+#gkblog-waline .wl-sort li + li {
+  margin-inline-start: 0;
+}
+
+#gkblog-waline .wl-sort li.active {
+  color: var(--waline-theme-color);
+}
+
+#gkblog-waline .wl-sort li.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.25rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+/* ========================================
+   评论卡片
+   ======================================== */
+
+#gkblog-waline .wl-cards .wl-user {
+  margin-inline-end: 0.75rem;
+}
+
+#gkblog-waline .wl-cards .wl-user .wl-user-avatar {
+  border-radius: 8px;
+  border: 1px solid var(--waline-border-color);
+}
+
+#gkblog-waline .wl-card-item {
+  padding: 0;
+}
+
+#gkblog-waline .wl-card {
+  width: auto;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--waline-border-color);
+  border-radius: 8px;
+  background-color: var(--waline-bg-color-light);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+#gkblog-waline .wl-card:first-child {
+  margin-inline-start: 0.75rem;
+}
+
+#gkblog-waline .wl-card:hover {
+  border-color: var(--waline-theme-color);
+  transform: translateY(-1px);
+}
+
+#gkblog-waline .wl-card .wl-head {
+  line-height: 1.55;
+}
+
+#gkblog-waline .wl-card .wl-head .wl-nick {
+  margin-inline-end: 0.5rem;
+  color: var(--waline-dark-grey);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#gkblog-waline .wl-card span.wl-nick {
+  color: var(--waline-dark-grey);
+}
+
+#gkblog-waline .wl-card .wl-time {
+  color: var(--waline-light-grey);
+}
+
+#gkblog-waline .wl-card .wl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+
+#gkblog-waline .wl-card .wl-meta > span {
+  margin-inline-end: 0;
+  padding: 0.15rem 0.4rem;
+  border-radius: 999px;
+  background: var(--waline-info-bg-color);
+  color: var(--waline-theme-color);
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+
+#gkblog-waline .wl-card .wl-comment-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  float: none;
+}
+
+#gkblog-waline .wl-card .wl-delete,
+#gkblog-waline .wl-card .wl-like,
+#gkblog-waline .wl-card .wl-reply,
+#gkblog-waline .wl-card .wl-edit,
+#gkblog-waline .wl-card .wl-rss {
+  padding: 0;
+  color: var(--waline-light-grey);
+}
+
+#gkblog-waline .wl-card .wl-content {
+  margin-bottom: 0.75rem;
+  padding-top: 0.65rem;
+  color: var(--waline-color);
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+
+#gkblog-waline .wl-card .wl-content p {
+  color: inherit;
+}
+
+#gkblog-waline .wl-card .wl-content.expand::before {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--waline-bg-color-light) 100%
+  );
+}
+
+#gkblog-waline .wl-card .wl-content.expand::after {
+  background: var(--waline-bg-color-light);
+  color: var(--waline-light-grey);
+}
+
+#gkblog-waline .wl-card .wl-quote {
+  margin-top: 0.65rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid var(--waline-info-bg-color);
+}
+
+/* ========================================
+   空状态 / 底部
+   ======================================== */
+
+#gkblog-waline .wl-empty {
+  padding: 1.2rem;
+  border: 1px dashed var(--waline-border-color);
+  border-radius: 8px;
+  background: var(--waline-bg-color-hover);
+  color: var(--waline-light-grey);
+}
+
+#gkblog-waline .wl-operation button {
+  margin: 0.35rem 0 0;
+}
+
+#gkblog-waline .wl-power {
+  padding-top: 0.75rem;
+  color: var(--waline-light-grey);
+}
+
+/* ========================================
+   移动端调整
+   ======================================== */
+
+@media (max-width: 640px) {
+  #gkblog-waline .wl-panel {
+    border-radius: 6px;
+  }
+
+  #gkblog-waline .wl-editor {
+    width: calc(100% - 0.75rem);
+    min-height: 7.5rem;
+    margin: 0.4rem;
+    padding: 0.7rem 0.75rem;
+  }
+
+  #gkblog-waline .wl-footer {
+    padding: 0 0.4rem 0.55rem;
+  }
+
+  #gkblog-waline .wl-card:first-child {
+    margin-inline-start: 0.55rem;
+  }
+
+  #gkblog-waline .wl-card {
+    padding: 0.75rem 0.8rem;
+  }
+
+  #gkblog-waline .wl-count {
+    font-size: 1.25rem;
+  }
 }

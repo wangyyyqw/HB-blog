@@ -12,7 +12,8 @@ api_urls = ['https://neodb.social' + url for url in api_urls]
 
 details = []
 for url in api_urls:
-    response = requests.get(url)
+    response = requests.get(url, timeout=30)
+    response.raise_for_status()
     details.append(response.json())
 
 with open('apps/gkBlog/public/assets/data/neodb/movie_details.json', 'w', encoding='utf-8') as f:

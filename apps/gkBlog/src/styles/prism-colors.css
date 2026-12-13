@@ -1,52 +1,41 @@
 :root {
-  /* background color */
-  --prism-color-background: theme(colors.slate.50);
+  --prism-color-background: #FCFAF5;
 
-  /* base color */
-  --prism-color-base-primary: theme(colors.slate.700);
-  --prism-color-base-secondary: theme(colors.slate.500);
+  --prism-color-base-primary: #4A4036;
+  --prism-color-base-secondary: #8A7E72;
 
-  /* tokens color */
-  --prism-color-function: theme(colors.purple.700);
-  --prism-color-keyword: theme(colors.red.700);
-  --prism-color-number: theme(colors.violet.600);
-  --prism-color-string: theme(colors.blue.600);
-  --prism-color-tag: theme(colors.green.700);
-  --prism-color-parameter: theme(colors.orange.700);
-  --prism-color-property-access: theme(colors.blue.700);
+  --prism-color-function: #8B5E3C;
+  --prism-color-keyword: #C2584A;
+  --prism-color-number: #8B5E3C;
+  --prism-color-string: #6B8E5A;
+  --prism-color-tag: #5B7C8A;
+  --prism-color-parameter: #C2843A;
+  --prism-color-property-access: #7B6B5A;
 
-  /* tokens color, from base */
   --prism-color-comment: var(--prism-color-base-secondary);
   --prism-color-property: var(--prism-color-base-primary);
   --prism-color-punctuation: var(--prism-color-base-secondary);
 }
 
 .dark {
-  /* background color */
-  --prism-color-background: #161e31;
+  --prism-color-background: #1D1A16;
 
-  /* base color */
-  --prism-color-base-primary: theme(colors.slate.300);
-  --prism-color-base-secondary: theme(colors.slate.400);
+  --prism-color-base-primary: #D8D0C4;
+  --prism-color-base-secondary: #8A8074;
 
-  /* tokens color */
-  --prism-color-function: theme(colors.purple.400);
-  --prism-color-keyword: theme(colors.red.400);
-  --prism-color-number: theme(colors.violet.300);
-  --prism-color-string: theme(colors.blue.300);
-  --prism-color-tag: theme(colors.green.400);
-  --prism-color-parameter: theme(colors.orange.400);
-  --prism-color-property-access: theme(colors.blue.400);
+  --prism-color-function: #D0A878;
+  --prism-color-keyword: #E08880;
+  --prism-color-number: #D0A878;
+  --prism-color-string: #90B878;
+  --prism-color-tag: #80B0C8;
+  --prism-color-parameter: #D8A858;
+  --prism-color-property-access: #B8A898;
 
-  /* tokens color, from base */
   --prism-color-comment: var(--prism-color-base-secondary);
   --prism-color-property: var(--prism-color-base-primary);
   --prism-color-punctuation: var(--prism-color-base-secondary);
 }
 
-/**
- * Base
- */
 pre > code,
 [class*="language-*"] {
   .code-line {
@@ -99,10 +88,6 @@ pre > code,
     }
   }
 }
-
-/** 
- * Some adjustments for specific languages
- */
 
 .language-js,
 .language-javascript {
@@ -180,10 +165,6 @@ pre > code,
     }
   }
 }
-
-/**
- * Extensions
- */
 
 .code-highlight {
   .code-line {

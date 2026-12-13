@@ -8,12 +8,12 @@ const nextConfig = {
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
   reactStrictMode: true,
   images: {
-    domains: [
-      "cdn.example.com",
-      "your-image-host.example.com",
-      "a1.qpic.cn",
-      "neodb.social",
-      "img1.doubanio.com",
+    remotePatterns: [
+      { hostname: "images.unsplash.com" },
+      { hostname: "a1.qpic.cn" },
+      { hostname: "neodb.social" },
+      { hostname: "img1.doubanio.com" },
+      { hostname: "wsrv.nl" },
     ],
     unoptimized: true,
   },
@@ -27,12 +27,13 @@ const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 });
 
+// MDX 配置 - 简化配置以兼容 Next.js 15
 const withMDX = nextMDX({
   extension: /\.mdx?$/,
   options: {
+    providerImportSource: "@mdx-js/react",
     remarkPlugins: remarkPlugins.plugins,
     rehypePlugins: rehypePlugins.plugins,
-    providerImportSource: "@mdx-js/react",
   },
 });
 

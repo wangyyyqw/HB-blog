@@ -2,18 +2,50 @@
   "name": "gkblog",
   "private": true,
   "scripts": {
-    "build": "turbo run build",
+    "build": "pnpm run build:cloudflare",
+    "build:cloudflare": "pnpm --filter remark-plugins build && pnpm --filter rehype-plugins build && pnpm --filter gkblog build",
+    "build:turbo": "turbo run build",
     "dev": "turbo run dev --parallel",
     "lint": "turbo run lint",
     "clean": "turbo run clean",
     "format": "prettier --write .",
-    "start": "turbo run start"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:export": "node --test tests/export.mjs"
   },
   "devDependencies": {
-    "eslint": "^8.0.0",
-    "prettier": "^3.5.3",
-    "prettier-plugin-tailwindcss": "^0.6.11",
-    "turbo": "^2.5.2"
+    "eslint": "^8.57.1",
+    "prettier": "^3.8.1",
+    "prettier-plugin-tailwindcss": "^0.6.14",
+    "turbo": "^2.10.13"
   },
-  "packageManager": "pnpm@10.10.0"
+  "packageManager": "pnpm@10.10.0",
+  "pnpm": {
+    "overrides": {
+      "eslint-plugin-import>minimatch": "3.1.5",
+      "eslint-plugin-jsx-a11y>minimatch": "3.1.5",
+      "eslint-plugin-react>minimatch": "3.1.5",
+      "flatted": "3.4.2",
+      "defu": ">=6.1.5",
+      "front-matter>js-yaml": "3.15.2",
+      "js-yaml@^4": "4.3.2",
+      "postcss-load-config>yaml": ">=2.8.3",
+      "mdast-util-to-hast": "13.2.1",
+      "rollup": ">=4.59.0",
+      "sucrase": "3.35.1",
+      "micromatch>picomatch": "2.3.2",
+      "postcss": "8.5.29",
+      "eslint>minimatch": "3.1.5",
+      "tinyglobby>picomatch": "4.0.4",
+      "shell-quote": "1.11.0",
+      "ws": "7.5.14",
+      "nanoid@3": "3.3.19",
+      "browserslist": "4.28.7",
+      "postcss-selector-parser": "6.1.5",
+      "sharp": "0.35.5",
+      "esbuild": "0.28.2",
+      "eslint@8>file-entry-cache": "8.0.0",
+      "rehype-katex>katex": "0.18.2",
+      "micromark-extension-math>katex": "0.18.2"
+    }
+  }
 }

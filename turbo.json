@@ -1,36 +1,19 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalEnv": [
-    "NEXT_PUBLIC_VERCEL_ENV",
-    "NEXT_PUBLIC_VERCEL_URL",
-    "DATABASE_URL",
-    "SALT_IP_ADDRESS",
-    "NEXT_PUBLIC_BAIDU_TONGJI",
-    "NEXT_PUBLIC_GOOGLE_ID",
-    "NEXT_PUBLIC_CLARITY_TAG_ID",
-    "NEXT_PUBLIC_WALINE_SERVER_URL"
-  ],
+  "globalEnv": ["NEXT_PUBLIC_*"],
   "tasks": {
     "build": {
-      "dependsOn": ["db:generate", "^build"],
-      "outputs": ["dist/**", ".next/**"]
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "out/**"]
     },
     "clean": {
       "cache": false
     },
-    "db:generate": {
-      "cache": false
-    },
     "dev": {
-      "cache": false,
-      "dependsOn": ["db:generate"]
+      "cache": false
     },
     "lint": {
       "outputs": []
-    },
-    "start": {
-      "cache": false,
-      "dependsOn": ["^build"]
     }
   }
 }

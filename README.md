@@ -1,471 +1,90 @@
-<h2 align="center">
-🚀 从零搭建 gkBlog 博客
-</h2>
+# HB-blog
 
-<p align="center">
-基于 <a href="https://github.com/enjidev/enji.dev">enji.dev</a> 二次开发的现代化 Next.js 博客主题，使用 Turborepo + pnpm 构建
-</p>
+用 Markdown 写博客，用 JSON 管理书架、推荐和致谢。站点基于 Next.js 15、MDX 和 Tailwind CSS，静态导出后部署到 Cloudflare Workers。文章归档支持搜索、分类与标签，构建时生成 RSS 和站点地图。
 
-<p align="center">
-  <img src="apps/gkBlog/src/contents/update/images/og-image.png" alt="gkBlog Cover Image" />
-</p>
+[下载 Obsidian 插件 v1.0.0](https://github.com/wangyyyqw/HB-blog/releases/download/hb-blog-publisher-v1.0.0/hb-blog-publisher.zip) · [插件安装与使用](apps/obsidian-publisher/README.md) · [项目结构](Project.md) · [发布流程](FlowChart.md)
 
-<div align="center">
-  <img alt="GitHub License" src="https://img.shields.io/github/license/wangyyyqw/HB-blog?label=%F0%9F%93%9C%20License" />
-  <img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/wangyyyqw/HB-blog?label=%F0%9F%93%A6%20%E4%BB%93%E5%BA%93%E5%A4%A7%E5%B0%8F" />
-  <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/wangyyyqw/HB-blog?label=%F0%9F%93%85%20%E6%9C%80%E8%BF%91%E6%8F%90%E4%BA%A4" />
-</div>
+![示例封面，山间的河谷与落日](apps/gkBlog/public/assets/images/coverImage.jpg)
 
----
+## 快速开始
 
-这篇教程会手把手带你从零开始搭建一个基于 gkBlog 主题的个人博客。即使你是完全的新手，只要跟着步骤一步步来，也能顺利完成。整个过程大约需要 30-60 分钟，最终你会得到一个部署在 Cloudflare Pages 上、全球免费访问的个人博客。
+准备 Node.js 22 和 pnpm 10.10.0。需要发布自己的内容时，先 Fork 仓库，克隆自己的副本。在仓库根目录运行以下命令。
 
-## 📋 准备工作
-
-在开始之前，你需要准备以下账号和工具：
-
-| 工具/账号 | 用途 | 获取地址 |
-| --- | --- | --- |
-| GitHub 账号 | 存放代码 | [github.com](https://github.com) |
-| Node.js 22+ | 运行环境 | [nodejs.org](https://nodejs.org) |
-| pnpm | 包管理器 | [pnpm.io](https://pnpm.io) |
-| Git | 版本控制 | [git-scm.com](https://git-scm.com) |
-| Trae | 代码编辑器 | [trae.ai](https://trae.ai) |
-| Cloudflare 账号 | 部署网站 | [cloudflare.com](https://cloudflare.com) |
-
-> 如果你在中国大陆，访问 GitHub 可能需要科学上网工具。
-
-
-### 🌐 网络环境推荐
-
-搭建博客的过程中需要访问 GitHub、npm 仓库、Cloudflare、Vercel 等境外服务，如果你在中国大陆，建议提前准备好科学上网工具。以下是从网上搜集到的一些低价或免费的代理服务，仅供参考：
-
-| 服务 | 价格 | 特点 |
-| --- | --- | --- |
-| ikuuu（ikuuu.cc） | 免费 | 每月 50GB 免费流量，适合轻度使用 |
-| 抹茶 Matcha（matcha.su） | 24 元/年 | 价格便宜，包年划算 |
-| 泡芙云（vyy.idsduf.com） | 4 元/月 或 20 元/年 | 月付 300GB 流量，性价比高 |
-
-> ⚠️ 以上信息均来自网络搜集，作者本人未购买或使用过这些服务，不对其安全性、稳定性和可用性做任何担保。请自行甄别，注意保护个人隐私和账号安全。使用代理服务请遵守当地法律法规。
-
----
-
-## 🔧 环境安装
-
-### 注册 GitHub 账号
-
-1. 访问 [github.com](https://github.com)，点击右上角 **Sign up**
-2. 输入邮箱地址（建议使用 Gmail 或 Outlook 等国际邮箱，QQ 邮箱也可以）
-3. 设置密码（至少 8 个字符，包含数字和小写字母）
-4. 输入用户名（会出现在你的仓库地址中，建议简短好记）
-5. 完成人机验证，点击 **Create account**
-6. 去邮箱查收验证邮件，点击验证链接完成注册
-
-### 注册 Cloudflare 账号
-
-1. 访问 [cloudflare.com](https://cloudflare.com)，点击 **Sign up**
-2. 输入邮箱和密码完成注册
-3. 登录后你会看到 Cloudflare Dashboard，后面部署博客时会用到
-
-### 安装 Node.js
-
-Node.js 是博客项目的运行环境，没有它代码跑不起来。
-
-**Windows 用户：**
-1. 访问 [nodejs.org](https://nodejs.org)，点击 LTS 版本下载
-2. 双击安装包，一路 Next 保持默认设置
-3. 打开命令提示符（Win + R → 输入 cmd），验证：`node -v`（应显示 v22.x.x 或更高）
-
-**macOS 用户：**
-1. 访问 [nodejs.org](https://nodejs.org)，下载 macOS 版 LTS 安装包
-2. 双击安装，打开终端验证：`node -v`
-
-**Linux 用户：**
-
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.0/install.sh | bash
-# 重新打开终端后
-nvm install 22
-node -v
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter remark-plugins build
+pnpm --filter rehype-plugins build
+pnpm --filter gkblog dev
 ```
 
-> 版本号必须是 22.0.0 以上，低版本可能导致项目无法正常运行。
+打开 [本地预览](http://localhost:3000)。示例包含三篇文章、两本书和一组推荐，首次运行无需数据库、令牌或评论服务。
 
-### 安装 pnpm
+### 从旧版迁移
 
-```bash
-npm install -g pnpm
-pnpm -v
-```
+先备份自己的内容和部署配置。本版使用 Cloudflare Workers 静态资源，移除了 Docker、旧的服务端 API 和朋友圈页面。旧版图书、推荐和致谢需按下表迁移。将原有的站点变量转到构建环境中，检查自定义域名、封面和验证文件。请逐项合并自己的配置，避免覆盖本地内容。
 
-> 如果提示权限不足，macOS/Linux 用户在命令前加 `sudo`，Windows 用户用管理员身份运行。
+## 设置站点
 
-### 安装 Git
+参考 [环境变量示例](apps/gkBlog/.env.example)。本地开发可复制为 `apps/gkBlog/.env.local`。正式部署时，在 Cloudflare 构建环境设置变量，让页面、RSS 和站点地图使用同一个站点地址。用命令行构建时，给运行 `pnpm build` 的进程设置相同变量。
 
-**Windows：** 访问 [git-scm.com](https://git-scm.com) 下载安装，一路 Next 即可。
-
-**macOS：**
-```bash
-xcode-select --install
-```
-
-**Linux（Ubuntu/Debian）：**
-```bash
-sudo apt update
-sudo apt install git
-```
-
-### 安装 Trae 编辑器
-
-1. 访问 [trae.ai](https://trae.ai) 下载对应系统版本
-2. 安装后建议安装以下扩展：
-   - **Chinese (Simplified) Language Pack**：中文语言包
-   - **MDX**：MDX 文件语法高亮
-   - **Tailwind CSS IntelliSense**：Tailwind CSS 智能提示
-   - **ESLint**：代码规范检查
-
-> Trae 内置的 AI 助手可以帮你写代码、解释代码、修复 bug，对新手非常友好。
-
-### 配置 Git 用户信息
-
-```bash
-git config --global user.name "你的名字"
-git config --global user.email "你的邮箱"
-```
-
-邮箱建议和 GitHub 注册邮箱一致。
-
-
----
-
-## 📥 获取项目代码
-
-### Fork 仓库
-
-1. 登录 GitHub，访问 [github.com/wangyyyqw/HB-blog](https://github.com/wangyyyqw/HB-blog)
-2. 点击右上角 **Fork** 按钮
-3. Repository name 保持默认，点击 **Create fork**
-4. 地址栏变成 `github.com/你的用户名/HB-blog` 说明成功
-
-### 克隆到本地
-
-```bash
-cd ~/Documents
-git clone https://github.com/你的用户名/HB-blog.git
-cd HB-blog
-```
-
-> 如果 clone 速度很慢或失败，请检查科学上网工具是否正常。
-
-### 用 Trae 打开项目
-
-- **方式一：** 在终端中运行 `trae .`
-- **方式二：** 打开 Trae → 文件 → 打开文件夹 → 选择 HB-blog
-
-主要关注 `apps/gkBlog/` 目录，博客的所有代码都在里面。
-
-### 安装依赖
-
-```bash
-pnpm install
-```
-
-首次安装可能需要 3-10 分钟。如果报错，可以尝试设置镜像源：
-
-```bash
-pnpm config set registry https://registry.npmmirror.com
-```
-
----
-
-## ⚙️ 配置环境变量
-
-```bash
-cp apps/gkBlog/.env.example apps/gkBlog/.env.local
-```
-
-打开 `apps/gkBlog/.env.local`，各变量说明：
-
-| 变量名 | 说明 | 是否必填 |
-| --- | --- | --- |
-| `DATABASE_URL` | 数据库连接字符串，初期可留空 | 否 |
-| `SALT_IP_ADDRESS` | 加密盐值，随便写一个字符串即可 | 是 |
-| `NEXT_PUBLIC_BAIDU_TONGJI` | 百度统计代码 | 否 |
-| `NEXT_PUBLIC_GOOGLE_ID` | 谷歌分析代码 | 否 |
-| `NEXT_PUBLIC_CLARITY_TAG_ID` | 微软 Clarity 代码 | 否 |
-| `NEXT_PUBLIC_WALINE_SERVER_URL` | Waline 评论系统地址，后面配置 | 否 |
-
-> 所有以 `NEXT_PUBLIC_` 开头的变量会暴露在前端代码中，不要放密码等敏感信息。
-
----
-
-## 🏃 本地运行
-
-```bash
-pnpm dev
-```
-
-看到 `Ready in xxxms` 就说明启动成功，打开浏览器访问 `http://localhost:3000` 即可预览。
-
-> 首次启动需要编译所有页面，可能要等 10-30 秒。停止服务器按 `Ctrl + C`。
-
----
-
-## ✨ 个性化修改
-
-### 修改站点域名
-
-编辑 `apps/gkBlog/src/helpers/url.ts`，修改 `getBaseUrl` 函数中的域名。
-
-### 替换头像
-
-将你的头像命名为 `avatar.jpg`，替换 `apps/gkBlog/public/assets/images/avatar.jpg`。建议 200x200 像素以上，大小控制在 200KB 以内。
-
-### 修改侧边栏
-
-编辑 `apps/gkBlog/src/components/sidebar/Sidebar.tsx`，修改二维码链接、推荐文章等。
-
-### 修改导航菜单
-
-编辑 `apps/gkBlog/src/components/Navigation.tsx`，修改 `title` 和 `href`。
-
-### 修改页脚
-
-编辑 `apps/gkBlog/src/components/Footer.tsx`，修改版权信息、备案号等。
-
-
----
-
-## ✏️ 写第一篇文章
-
-在 `apps/gkBlog/src/pages/blog/` 目录下，每个文件夹就是一篇文章，文件夹名会成为文章的 URL 路径。
-
-1. 在 `apps/gkBlog/src/pages/blog/` 下新建文件夹（英文命名，短横线分隔，如 `my-first-post`）
-2. 在文件夹中创建 `index.mdx`
-3. 文件开头写 FrontMatter，下方写正文
-
-### FrontMatter 字段说明
-
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `title` | 是 | 文章标题 |
-| `date` | 是 | 发布日期，格式 `YYYY-MM-DD` |
-| `lang` | 是 | 语言代码，中文 `zh`，英文 `en` |
-| `tags` | 是 | 标签数组 |
-| `category` | 是 | 分类名称 |
-| `description` | 是 | 文章摘要，用于 SEO |
-| `cover` | 否 | 封面图片路径 |
-| `layout` | 是 | 布局模板，固定写 `Post` |
-
-示例：
-
-```yaml
----
-title: 我的第一篇博客
-description: "这是我的第一篇博客文章"
-date: "2026-02-26"
-lang: zh
-tags:
-  - 入门
-category: 生活随笔
-layout: Post
----
-
-正文内容写在这里，支持标准 Markdown 语法。
-```
-
-> 最简单的方式：复制已有文章的 `index.mdx`，修改 FrontMatter 和正文即可。
-
-### 用 Trae AI 修改页面布局
-
-按 `Cmd + I`（macOS）或 `Ctrl + I`（Windows）打开 AI 对话框，用自然语言描述你想要的修改。示例提示词：
-
-- 「帮我修改博客首页的布局，把文章列表改成卡片式网格布局」
-- 「在 pages 下新建一个 about.tsx 页面，包含头像、个人简介、技能标签」
-- 「优化博客在手机端的显示效果，导航栏改成汉堡菜单」
-
----
-
-## 🚀 部署到 Cloudflare Pages
-
-### 为什么选 Cloudflare Pages
-
-- **完全免费**：不限流量、不限带宽
-- **全球 CDN**：数百个节点，访问速度快
-- **自动部署**：推送代码自动构建
-- **自带 HTTPS**：自动配置 SSL 证书
-- **国内可访问**：相比 Vercel 和 Netlify 更友好
-
-### 连接 GitHub 仓库
-
-1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com)
-2. 左侧菜单 → **Workers 和 Pages** → **创建** → **Pages**
-3. 点击 **连接到 Git** → 授权 GitHub → 选择 **HB-blog** 仓库
-
-### 配置构建设置
-
-| 设置项 | 值 |
+| 变量 | 用途 |
 | --- | --- |
-| 项目名称 | 随便起，如 `my-blog` |
-| 生产分支 | `main` |
-| 框架预设 | `None` |
-| 构建命令 | `npx turbo run build` |
-| 构建输出目录 | `apps/gkBlog/out` |
+| `NEXT_PUBLIC_SITE_URL` | 网站完整地址，含 HTTPS 协议。默认使用本地预览地址，上线前请修改 |
+| `NEXT_PUBLIC_SITE_NAME` | 首页、导航、页脚和 RSS 显示的站名 |
+| `NEXT_PUBLIC_SITE_AUTHOR`、`NEXT_PUBLIC_SITE_AUTHOR_JOB` | 文章结构化数据中的作者及职业 |
+| `NEXT_PUBLIC_TWITTER_HANDLE`、`NEXT_PUBLIC_CONTACT_EMAIL` | 可选的公开账号和联系邮箱 |
+| `NEXT_PUBLIC_WALINE_SERVER_URL` | 填写自己的 Waline 服务地址后启用评论 |
+| `NEXT_PUBLIC_ENABLE_DONATIONS` | 默认关闭。若要开启，请先自行准备允许公开的微信和支付宝图片，放在 `apps/gkBlog/public/assets/images/qrcode/` 下，分别命名为 `wechat.jpg` 和 `alipay.jpg`，再设为 `1` |
+| `NEXT_PUBLIC_IMAGE_PROXY` | 设为 `1` 时使用本站的 `/img` 代理。示例只允许 `images.unsplash.com`。修改时同步更新 [Worker](worker/index.ts) 与 [图片处理函数](apps/gkBlog/src/helpers/image.ts) 的域名列表 |
 
-### 环境变量
+所有 `NEXT_PUBLIC_` 变量都可能出现在网页中。GitHub 令牌只保存在 Obsidian 密钥管理器，NeoDB 令牌使用环境变量或 GitHub Actions Secret。不要把密钥、个人备份、收款信息或未公开的笔记放入仓库。即使页面未引用，`public/` 内的文件也能被访问。
 
-| 变量名 | 值 | 说明 |
+## 维护内容
+
+以下路径相对于 `apps/gkBlog/`。可以直接编辑示例，也可以使用插件创建和更新自己的内容。
+
+| 内容 | 文件 | 编辑方式 |
 | --- | --- | --- |
-| `NODE_VERSION` | `22` | 必须设置 |
-| `NEXT_PUBLIC_WALINE_SERVER_URL` | 你的 Waline 地址 | 后面配置好再填 |
+| 文章 | `src/pages/blog/<slug>/index.mdx` | 复制[文章模板](apps/gkBlog/content-templates/POST_TEMPLATE.mdx)，用小写字母、数字和连字符命名目录，填写标题、日期、分类、2 至 5 个标签、封面和摘要 |
+| 图书 | [books.json](apps/gkBlog/src/data/content/books.json) | 每本书使用唯一的 `id`。豆瓣评分填 `rating`，微信读书评分填 `wereadRating` 并把 `rating` 设为 0 |
+| 推荐 | [recommendations.json](apps/gkBlog/src/data/content/recommendations.json) | 按分组维护 `items`，图标可用 Emoji 或图片 |
+| 致谢 | [supporters.json](apps/gkBlog/src/data/content/supporters.json) | 初始为空数组。每条包含 `username`、`score` 和 `date`，只填写可公开的信息 |
+| 关于与隐私 | `src/pages/about.mdx`、`privacy-policy.mdx`、`cookies.mdx` | 根据真实服务和联系方式修改 |
+| 站点图标与封面 | `public/favicon.ico`、`public/assets/images/` | 替换 `cover.jpg` 和 `coverImage.jpg`，分别用于站点标识和默认封面 |
 
-点击 **保存并部署**，等待 3-5 分钟，部署成功后会分配 `你的项目名.pages.dev` 域名。
+插件通过 `publisherId` 识别自己创建的内容。手写内容请省略这个字段，已有标识请保留。文章的 `listed: false` 只隐藏列表、RSS 和站点地图中的入口，访问网址仍能看到文章。
 
+### 从 Obsidian 写作
 
----
+解压[插件安装包](https://github.com/wangyyyqw/HB-blog/releases/download/hb-blog-publisher-v1.0.0/hb-blog-publisher.zip)，把三个文件放到笔记库的 `.obsidian/plugins/hb-blog-publisher/`。启用「HB 博客发布助手」，填写自己 Fork 后的仓库、分支和网站地址，再关联专用密钥。
 
-## 💬 配置 Waline 评论系统
+点击「发布博客」填写文章信息，支持系统选图、库内选图和图片网址。点击「创建并写作」后笔记保存在「博客」目录。写完点击「发布当前笔记」预览，核对目标仓库、公开内容和文件清单，确认后提交。详见[插件说明](apps/obsidian-publisher/README.md)。
 
-评论系统让读者可以在文章下面留言互动。整个配置分三步：创建数据库 → 部署服务端 → 配置博客连接。
+### 从 NeoDB 导入
 
-### 第一步：创建 Neon 数据库
+给本地命令提供 `NEODB_ACCESS_TOKEN` 后运行 `pnpm --filter gkblog fetch:books`，从生成的 `src/data/books.neodb.json` 中挑选条目，合并到书架。该文件已加入忽略列表。
 
-1. 访问 [neon.tech](https://neon.tech)，用 GitHub 账号登录
-2. 点击 **Create a project**
-3. 填写信息：
-   - Project name：`waline-db`
-   - Region：`US East (Ohio)`
-   - Database name：保持默认 `neondb`
-4. 创建成功后，记下 Host、Database name、User、Password
+可选的 Actions 工作流「同步 NeoDB 数据」会把完成记录、封面和条目详情提交到仓库，公开仓库中的这些记录对外可见。仅在确认整份记录可以公开后配置同名密钥并手动触发。书架页面仍以 `books.json` 为准。
 
-### 第二步：部署 Waline 到 Vercel
+## 部署到 Cloudflare Workers
 
-1. 打开 [Waline 官方文档](https://waline.js.org)，找到快速上手页面
-2. 点击 **Vercel 一键部署**按钮，用 GitHub 账号登录
-3. 项目名填 `waline-server`，展开 **Environment Variables**，添加：
+1. 在 Cloudflare Workers 中连接自己 Fork 的 GitHub 仓库，选择生产分支和仓库根目录。
+2. Worker 名称与 [wrangler.jsonc](wrangler.jsonc) 的 `name` 保持一致，默认是 `gkblog`。设置 Node.js 22、pnpm 10.10.0 和站点变量。
+3. 构建命令填 `pnpm build`，部署命令填 `npx wrangler deploy`。构建结果位于 `apps/gkBlog/out`，静态资源绑定名为 `ASSETS`。
+4. 首次部署后检查首页、文章页、`/rss.xml` 和 `/sitemap.xml`。如果使用自定义域名，更新 `NEXT_PUBLIC_SITE_URL` 后重新构建。
 
-| 变量名 | 值 |
-| --- | --- |
-| `PG_DB` | `neondb` |
-| `PG_HOST` | Neon 提供的主机地址 |
-| `PG_PASSWORD` | Neon 数据库密码 |
-| `PG_PORT` | `5432` |
-| `PG_USER` | Neon 数据库用户名 |
-| `PG_SSL` | `true` |
+可选的 [统计 Worker](apps/gkBlog/workers/analytics) 是独立工作区。部署它之前，按自己的环境配置 KV 命名空间和允许的域名。主站的文章统计页面从本地文章数据生成。
 
-4. 点击 **Deploy**，等待 1-2 分钟
-5. 部署成功后访问分配的地址，看到 Waline 界面说明成功
+## 验证
 
-> 第一次访问会提示注册管理员账号，建议立即注册。
-
-### 第三步：配置博客连接 Waline
-
-1. 编辑 `apps/gkBlog/.env.local`，设置 `NEXT_PUBLIC_WALINE_SERVER_URL` 为你的 Waline 地址
-2. 编辑 `apps/gkBlog/.env.production`，同样设置该变量
-3. 在 Cloudflare Pages 项目设置 → 环境变量中也添加该变量
-4. 提交并推送：
-
-```bash
-git add .
-git commit -m "配置 Waline 评论系统"
-git push
+```sh
+pnpm test
+pnpm build
+pnpm test:export
+pnpm --filter hb-blog-publisher test
+pnpm --filter hb-blog-publisher build
 ```
 
-> 中国大陆用户注意：Vercel 默认域名在国内可能无法访问，建议在 Vercel 项目设置中绑定自定义域名，通过 Cloudflare DNS 代理。
+插件打包还需系统提供 `zip`。构建输出和个人设置不进入 Git，安装包通过 [GitHub Releases](https://github.com/wangyyyqw/HB-blog/releases) 分发。
 
----
-
-## 🌍 绑定自定义域名
-
-### 免费域名推荐：DigitalPlat
-
-如果暂时不想花钱买域名，推荐 [DigitalPlat](https://dash.domain.digitalplat.org) 提供的免费域名服务：
-
-- 完全免费，注册即可使用
-- 支持 Cloudflare DNS
-- 提供 `.us.kg` 等多种后缀
-
-注册后在 DNS 设置中添加 CNAME 记录指向你的 Cloudflare Pages 地址即可。
-
-> 如果后续需要更专业的形象，推荐购买正式域名（Cloudflare Registrar 或 Namesilo，价格透明无套路）。
-
-### 在 Cloudflare Pages 绑定域名
-
-1. 进入 Pages 项目 → **自定义域** → **设置自定义域**
-2. 输入你的域名，Cloudflare 会自动配置 DNS
-3. 等待生效后即可通过自定义域名访问
-
-如果域名不在 Cloudflare，需要先迁移 DNS：在 Cloudflare 首页 → 添加站点 → 选择 Free 计划 → 按提示修改域名注册商的 NS 记录。
-
----
-
-## 📅 日常更新流程
-
-### 写新文章
-
-1. 在 `apps/gkBlog/src/pages/blog/` 下创建新文件夹
-2. 创建 `index.mdx`，写好 FrontMatter 和正文
-3. 本地 `pnpm dev` 预览确认
-
-### 发布文章
-
-```bash
-git add .
-git commit -m "新文章：文章标题"
-git push
-```
-
-也可以用 Trae 左侧的源代码管理面板可视化操作。推送后 Cloudflare Pages 会自动构建部署，通常 1-3 分钟后上线。
-
----
-
-## ❓ 常见问题
-
-### pnpm install 报错
-
-```bash
-pnpm config set registry https://registry.npmmirror.com
-```
-
-然后删除 `node_modules` 重新安装。
-
-### pnpm dev 启动报错（prisma generate 失败）
-
-```bash
-cd apps/gkBlog
-npx prisma generate
-cd ../..
-pnpm dev
-```
-
-### 构建时报错 output export 相关
-
-本项目在生产环境使用静态导出模式，API 路由在生产构建时不可用，这是设计如此。如果最终成功产出了 `out` 目录，就没问题。
-
-### 评论区不显示
-
-1. 检查 `.env.production` 中是否正确填写了 `NEXT_PUBLIC_WALINE_SERVER_URL`
-2. 直接在浏览器中访问你的 Waline 地址，看是否能正常打开
-3. 如果在国内打不开 Vercel 地址，需要给 Waline 绑定自定义域名
-4. 检查 Cloudflare Pages 环境变量中是否也设置了该变量
-5. 查看浏览器控制台（F12 → Console）是否有报错
-
-### 图片不显示
-
-如果使用外部图片链接，需要在 `apps/gkBlog/next.config.mjs` 的 `images.domains` 数组中添加图片所在的域名。
-
-### Cloudflare Pages 构建失败
-
-- 确保环境变量中设置了 `NODE_VERSION` 为 `22`
-- 确认构建命令是 `npx turbo run build`，输出目录是 `apps/gkBlog/out`
-- 依赖安装失败可尝试重新触发部署
-
-### git push 失败
-
-检查网络连接。如果提示认证失败，需要配置 GitHub Personal Access Token（GitHub Settings → Developer settings → Personal access tokens）。
-
----
-
-## 📜 License
-
-本仓库遵循 [MIT License](LICENSE) 开源协议。
+本项目基于 [enji.dev](https://github.com/enjidev/enji.dev) 二次开发。参见 [MIT 许可证](LICENSE) 和 [贡献指南](CONTRIBUTING.md)。

@@ -15,19 +15,9 @@ function TagCloud({ tags }: { tags: string[] }) {
       if (b.count !== a.count) {
         return b.count - a.count;
       }
-      return a.name.localeCompare(b.name);
+      if (a.name === b.name) return 0;
+      return a.name < b.name ? -1 : 1;
     });
-
-  const maxCount = Math.max(...sortedTags.map((tag) => tag.count));
-
-  const getTagColor = (count: number): string => {
-    const percentage = count / maxCount;
-    if (percentage >= 0.8) return "bg-blue-600 dark:bg-blue-500";
-    if (percentage >= 0.6) return "bg-blue-500 dark:bg-blue-400";
-    if (percentage >= 0.4) return "bg-blue-400 dark:bg-blue-300";
-    if (percentage >= 0.2) return "bg-blue-300 dark:bg-blue-200";
-    return "bg-blue-200 dark:bg-blue-100";
-  };
 
   return (
     <div className="tag-cloud-tags flex flex-wrap gap-2">
@@ -35,18 +25,31 @@ function TagCloud({ tags }: { tags: string[] }) {
         <a
           key={name}
           href={`/blog/tag/${encodeURIComponent(name.toLowerCase())}`}
-          className="inline-block transition-transform hover:scale-105"
+          className="inline-flex items-center transition-transform hover:-translate-y-0.5"
+          style={{ textDecoration: "none" }}
         >
-          <div className="tags-shields flex text-sm overflow-hidden rounded-md">
-            <div className="tags-shields-before px-2 py-1 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
-              {name}
-            </div>
-            <div
-              className={`tags-shields-after px-2 py-1 text-white ${getTagColor(count)}`}
-            >
-              {count}
-            </div>
-          </div>
+          <span
+            className="tag-cloud-tag px-2.5 py-1"
+            style={{
+              fontFamily: "var(--font-label)",
+              fontSize: "0.75rem",
+              fontWeight: 600,
+              letterSpacing: "0.02em",
+            }}
+          >
+            {name}
+          </span>
+          <span
+            className="tag-cloud-count px-2 py-1 tabular-nums text-center"
+            style={{
+              fontFamily: "var(--font-label)",
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              minWidth: "1.5rem",
+            }}
+          >
+            {count}
+          </span>
         </a>
       ))}
     </div>

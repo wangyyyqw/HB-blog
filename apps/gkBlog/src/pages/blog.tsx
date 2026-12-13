@@ -1,7 +1,10 @@
-import { getAllCategories, getAllTags, getSortedPosts } from "@/lib/posts";
-
 import BlogContents from "@/contents/blog";
 import Page from "@/contents-layouts/Page";
+import {
+  getAllCategories,
+  getAllTags,
+  getSortedPosts,
+} from "@/data-layer/repositories/post-repository";
 
 import type { BlogContentsProps } from "@/contents/blog";
 import type { GetStaticProps } from "next";
@@ -16,9 +19,11 @@ function Blog({ posts, categories, tags }: BlogProps) {
   return (
     <Page
       frontMatter={{
-        title: "个人博客",
-        description: "学习、笔记、生活",
+        title: "博客归档",
+        description: "把走过的弯路与踩过的坑，一枚枚收进时间的夹层，等一个同路人。",
+        caption: "归档",
       }}
+      kickerMeta={`共 ${posts.length} 篇`}
     >
       <BlogContents posts={posts} categories={categories} tags={tags} />
     </Page>

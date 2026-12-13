@@ -1,0 +1,60 @@
+name: 同步 NeoDB 数据
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sync-neodb]
+
+jobs:
+  douban:
+    name: 同步 NeoDB 数据
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 同步所有分页并比较完整结果
+        id: shelf
+        env:
+          NEODB_ACCESS_TOKEN: ${{ secrets.NEODB_ACCESS_TOKEN }}
+        run: |
+          node apps/gkBlog/scripts/sync-neodb.js
+          if ! git diff --quiet -- apps/gkBlog/public/assets/data/neodb/movie.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 补齐封面
+        if: steps.shelf.outputs.changed == 'true'
+        run: |
+          dir=apps/gkBlog/public/assets/images/neodb/cover
+          mkdir -p "$dir"
+          jq -r '.data[].item.cover_image_url // empty' apps/gkBlog/public/assets/data/neodb/movie.json |
+          while IFS= read -r url; do
+            filename=$(basename -- "${url%%\?*}")
+            if [[ ! -f "$dir/$filename" ]]; then
+              curl -fsS --proto '=https' -o "$dir/$filename" -- "$url"
+            fi
+          done
+
+      - name: 设置 Python
+        if: steps.shelf.outputs.changed == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: 更新条目详情
+        if: steps.shelf.outputs.changed == 'true'
+        run: |
+          pip install requests
+          python apps/gkBlog/scripts/movie_details.py
+
+      - name: 提交变更
+        if: steps.shelf.outputs.changed == 'true'
+        uses: EndBug/add-and-commit@v9
+        with:
+          message: "chore：同步 NeoDB 数据与封面"
+          committer_name: "github-actions[bot]"
+          committer_email: "github-actions[bot]@users.noreply.github.com"
+          add: '["apps/gkBlog/public/assets/data/neodb", "apps/gkBlog/public/assets/images/neodb/cover"]'

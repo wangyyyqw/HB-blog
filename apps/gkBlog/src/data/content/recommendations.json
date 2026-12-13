@@ -1,0 +1,23 @@
+[
+  {
+    "title": "写作工具",
+    "eyebrow": "Writing",
+    "description": "从一页笔记到一篇文章。",
+    "items": [
+      {
+        "title": "Obsidian",
+        "desc": "用本地 Markdown 笔记组织素材、起草和修订文章。",
+        "link": "https://obsidian.md/",
+        "icon": "📝",
+        "isImage": false
+      },
+      {
+        "title": "MDX",
+        "desc": "学习在 Markdown 文章中嵌入组件。",
+        "link": "https://mdxjs.com/",
+        "icon": "📖",
+        "isImage": false
+      }
+    ]
+  }
+]

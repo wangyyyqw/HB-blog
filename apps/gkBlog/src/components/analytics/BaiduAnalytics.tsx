@@ -1,31 +1,37 @@
 import Script from "next/script";
 
+import useLazyScript from "@/hooks/useLazyScript";
+
 /**
- * 百度分析组件
- * 该组件用于在页面中引入百度统计脚本，以收集页面访问数据
- * 使用 Next.js 的 Script 组件来加载百度统计脚本，并确保在页面交互完成后加载
+ * 百度统计组件
+ *
+ * 使用延迟加载策略：仅在用户首次交互或 3 秒后加载百度统计脚本。
+ * 避免百度统计脚本阻塞首屏渲染，同时确保统计数据仍能收集。
+ *
+ * @returns {JSX.Element | null} 百度统计脚本或 null
  */
 function BaiDuAnalytics() {
-  // 检查环境变量是否存在，仅在存在时渲染脚本
-  if (!process.env.NEXT_PUBLIC_BAIDU_TONGJI) {
+  const shouldLoad = useLazyScript();
+
+  if (!process.env.NEXT_PUBLIC_BAIDU_TONGJI || !shouldLoad) {
     return null;
   }
 
   return (
     <Script
       id="baidu-tongji"
-      strategy="afterInteractive"
-      // 以安全的方式直接嵌入内联脚本
+      strategy="lazyOnload"
       dangerouslySetInnerHTML={{
         __html: `
           var _hmt = _hmt || [];
           (function() {
             var hm = document.createElement("script");
             hm.src = "https://hm.baidu.com/hm.js?${process.env.NEXT_PUBLIC_BAIDU_TONGJI}";
-            var s = document.getElementsByTagName("script")[0]; 
+            hm.async = 1;
+            var s = document.getElementsByTagName("script")[0];
             s.parentNode.insertBefore(hm, s);
           })();
-          `,
+        `,
       }}
     />
   );

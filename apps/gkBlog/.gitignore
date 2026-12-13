@@ -1,3 +1,11 @@
 node_modules
 # Keep environment variables out of version control
 .env
+# 构建生成的文件
+next-env.d.ts
+public/rss.xml
+# NeoDB 本地导入数据，供人工选取并合并到 src/data/content/books.json
+src/data/books.neodb.ts
+src/data/books.neodb.json
+
+src/generated/blog-post-manifest.ts

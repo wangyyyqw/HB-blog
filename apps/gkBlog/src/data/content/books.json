@@ -1,0 +1,18 @@
+[
+  {
+    "id": "walden",
+    "title": "瓦尔登湖",
+    "author": "亨利·戴维·梭罗",
+    "rating": 0,
+    "cover": "/assets/images/lake.jpg",
+    "intro": "梭罗在湖边住了两年多。他记录木屋的花费、冰层的变化，也把一天里真正想做的事情写下来。"
+  },
+  {
+    "id": "little-prince",
+    "title": "小王子",
+    "author": "安托万·德·圣埃克苏佩里",
+    "rating": 0,
+    "cover": "/assets/images/night.jpg",
+    "intro": "一位飞行员在沙漠中遇见了一个远道而来的孩子。孩子讲起一朵玫瑰、几颗行星和一只狐狸。"
+  }
+]

@@ -19,13 +19,11 @@ function BrowserTab({
 }: BrowserTabProps) {
   return (
     <div
-      className={clsx("flex h-6 items-center truncate rounded-lg", [
+      data-ripple
+      className={clsx("flex h-6 items-center truncate border", [
         isActive
-          ? [
-              "bg-slate-200 text-slate-600",
-              "dark:bg-slate-100/20 dark:text-slate-300",
-            ]
-          : ["bg-slate-200/50 text-slate-500", "dark:bg-slate-100/5"],
+          ? ["border-[var(--color-ink)] bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)]"]
+          : ["border-[var(--color-border)] text-[var(--color-text-muted)]"],
       ])}
       style={{ width: 200 }}
       role="button" // 设置角色为按钮
@@ -59,14 +57,12 @@ function AppWindow({
     <div
       role="presentation"
       className={clsx(
-        "border-divider-light flex h-full w-full select-none flex-col overflow-hidden rounded-xl border bg-white",
-        "dark:border-divider-dark dark:bg-[#0c1222]",
+        "flex h-full w-full select-none flex-col overflow-hidden border border-[var(--color-ink)] bg-[var(--color-bg-elevated)]",
       )}
     >
       <div
         className={clsx(
-          "border-divider-light relative box-border border-b",
-          "dark:border-divider-dark",
+          "relative box-border border-b border-[var(--color-border)]",
           [isWithBrowserTabs ? "h-20" : "h-10"],
         )}
       >
@@ -77,20 +73,17 @@ function AppWindow({
         >
           <div
             className={clsx(
-              "h-3 w-3 rounded-full bg-red-300",
-              "dark:bg-slate-500",
+              "h-3 w-3 rounded-full border border-[var(--color-ink)] bg-[var(--color-accent)]",
             )}
           />
           <div
             className={clsx(
-              "h-3 w-3 rounded-full bg-amber-300",
-              "dark:bg-slate-500",
+              "h-3 w-3 rounded-full border border-[var(--color-ink)] bg-[var(--color-accent-muted)]",
             )}
           />
           <div
             className={clsx(
-              "h-3 w-3 rounded-full bg-green-300",
-              "dark:bg-slate-500",
+              "h-3 w-3 rounded-full border border-[var(--color-ink)] bg-[var(--color-bg-tertiary)]",
             )}
           />
         </div>

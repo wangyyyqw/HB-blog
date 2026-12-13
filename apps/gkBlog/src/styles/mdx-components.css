@@ -1,509 +1,414 @@
-.mdx-heading {
-  @apply flex items-center gap-4 font-extrabold text-slate-700;
-  @apply dark:text-slate-300;
+/* ========================================
+   MDX 内容样式 - 极简排版
+   ======================================== */
 
-  svg {
-    @apply h-5 w-5;
-  }
-
-  span {
-    @apply relative;
-
-    &::before {
-      @apply bg-accent-300 absolute inset-0 -inset-x-2 z-[-1] origin-left scale-x-0 content-[''];
-      @apply dark:bg-accent-400/40;
-    }
-  }
-
-  &:target {
-    @apply motion-reduce:text-accent-600;
-    @apply motion-reduce:dark:text-accent-400;
-
-    span {
-      &::before {
-        animation: heading-target 900ms cubic-bezier(0, 0, 0.03, 0.9) 600ms;
-
-        @apply motion-reduce:animate-none;
-      }
-    }
-  }
-
-  &:first-child {
-    @apply mt-0;
-  }
-
-  &__anchor {
-    @apply border-divider-light hidden cursor-pointer items-center justify-center rounded-lg border bg-slate-100/50 opacity-0;
-    @apply lg:flex;
-    @apply dark:border-divider-dark dark:bg-slate-200/5;
-    @apply lg:focus:opacity-100;
-  }
-
-  &--h2 {
-    @apply mb-4 mt-6 scroll-mt-[86px] text-2xl;
-    @apply md:mb-5 md:mt-7 md:text-3xl lg:-ml-12;
-
-    .mdx-heading__anchor {
-      @apply h-8 w-8 text-current;
-    }
-  }
-
-  &--h3 {
-    @apply mb-4 mt-5 scroll-mt-[86px] text-[1.2rem];
-    @apply md:mb-5 md:mt-6 md:text-[1.35rem] lg:-ml-11;
-
-    .mdx-heading__anchor {
-      @apply h-7 w-7;
-    }
-  }
+/* 文章内容容器 */
+.mdx-contents {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--color-text-secondary);
 }
+
+.mdx-contents p {
+  margin-bottom: 1.4em;
+}
+
+/* ========================================
+   标题
+   ======================================== */
+
+.mdx-heading {
+  @apply relative font-semibold;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.mdx-heading--h1 {
+  @apply mt-10 mb-5 text-2xl leading-tight md:text-3xl;
+}
+
+.mdx-heading--h2 {
+  @apply mt-8 mb-4 pb-2 text-xl leading-snug;
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: 4.5rem;
+}
+
+.mdx-contents > .mdx-heading--h2:first-of-type {
+  @apply mt-6 md:mt-8;
+}
+
+.mdx-heading--h3 {
+  @apply mt-6 mb-3 text-lg leading-snug;
+  scroll-margin-top: 4.5rem;
+}
+
+.mdx-heading--h4 {
+  @apply mt-5 mb-2 text-base font-semibold leading-snug;
+  scroll-margin-top: 4.5rem;
+}
+
+/* 标题锚点链接 */
+.mdx-heading__anchor {
+  @apply ml-2 inline-flex shrink-0 items-center justify-center opacity-0 transition-opacity duration-150;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--color-accent);
+  vertical-align: middle;
+}
+
+.mdx-heading__anchor svg {
+  width: 100%;
+  height: 100%;
+  max-width: 0.875rem;
+  max-height: 0.875rem;
+}
+
+.mdx-heading:hover .mdx-heading__anchor {
+  @apply opacity-100;
+}
+
+/* ========================================
+   列表
+   ======================================== */
+
+.mdx-contents ul,
+.mdx-contents ol {
+  @apply mb-5 pl-6;
+}
+
+.mdx-contents li {
+  @apply mb-1.5;
+  position: relative;
+}
+
+.mdx-contents ul > li::marker {
+  color: var(--color-text-muted);
+}
+
+.mdx-contents ol > li::marker {
+  @apply text-sm font-medium;
+  color: var(--color-text-muted);
+}
+
+.mdx-contents li > ul,
+.mdx-contents li > ol {
+  @apply mt-1 mb-0;
+}
+
+/* ========================================
+   链接
+   ======================================== */
+
+.mdx-contents a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.mdx-contents a:hover {
+  color: var(--color-accent-hover);
+}
+
+.mdx-contents .mdx-inline-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.mdx-contents .mdx-inline-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.mdx-contents .mdx-inline-link svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   区块引用
+   ======================================== */
+
+.mdx-contents blockquote {
+  @apply relative my-6 border-l-2 pl-5;
+  border-color: var(--color-accent) !important;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.mdx-contents blockquote p:last-child {
+  @apply mb-0;
+}
+
+/* ========================================
+   行内代码
+   ======================================== */
+
+.mdx-contents code:not(pre code) {
+  @apply rounded px-1.5 py-0.5 text-sm;
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+}
+
+/* ========================================
+   分隔线
+   ======================================== */
 
 .mdx-hr {
-  @apply relative my-8 flex h-auto items-center justify-center;
-
-  &::before,
-  &::after {
-    @apply h-[4px] flex-1 rounded-full bg-slate-200 content-[''];
-    @apply dark:bg-slate-800;
-  }
-
-  &::before {
-    @apply mr-4;
-    background: linear-gradient(to left, transparent, #e2e8f0);
-    @apply dark:bg-gradient-to-l dark:from-transparent dark:to-slate-800;
-  }
-
-  &::after {
-    @apply ml-4;
-    background: linear-gradient(to right, transparent, #e2e8f0);
-    @apply dark:bg-gradient-to-r dark:from-transparent dark:to-slate-800;
-  }
-
-  span {
-    @apply px-4 text-sm text-gray-500 dark:text-gray-400;
-  }
+  @apply my-8 border-0;
+  border-top: 1px solid var(--color-border);
 }
 
-.mdx-image-sensitive {
-  @apply my-4 mx-auto max-w-fit;
-  @apply md:my-6;
-
-  .mdx-image {
-    @apply m-0;
-  }
-}
+/* ========================================
+   图片
+   ======================================== */
 
 .mdx-image {
-  @apply my-4 mx-auto max-w-fit;
-  @apply md:my-6 xl:-mx-10;
+  @apply relative mx-auto my-8 flex max-w-full flex-col gap-2 overflow-hidden rounded;
 }
 
-:root {
-  --code-bg: var(--prism-color-background);
-  --code-window: theme(colors.slate.200);
+.mdx-image img {
+  @apply w-full rounded;
+  display: block;
 }
 
-.dark {
-  --code-bg: var(--prism-color-background);
-  --code-window: #1d263a;
+.mdx-image__caption {
+  @apply px-3 pb-3 text-center text-sm;
+  color: var(--color-text-muted);
 }
 
-.mdx-code {
-  @apply border-divider-light relative mt-4 mb-8 overflow-hidden rounded-xl border bg-[var(--code-bg)] text-slate-400;
-  @apply dark:border-divider-dark;
+/* 横向滑动画廊 */
+.mdx-gallery {
+  @apply my-8;
+}
 
-  pre {
-    @apply overflow-x-auto p-4 text-[14px] leading-relaxed;
+.mdx-gallery__hint {
+  @apply mb-3 block text-xs;
+  color: var(--color-text-muted);
+}
 
-    code {
-      @apply font-normal;
-    }
-  }
+.mdx-gallery__track {
+  @apply flex gap-4 overflow-x-auto pb-3;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
 
-  .code-highlight {
-    @apply float-left min-w-full;
+.mdx-gallery__item {
+  @apply m-0 shrink-0;
+  width: min(86%, 420px);
+  scroll-snap-align: start;
+}
 
-    .code-line {
-      @apply block;
-
-      &.highlight-line {
-        @apply bg-accent-500/5 -mx-4 px-4;
-      }
-
-      &.line-number {
-        @apply pl-10;
-
-        &::before {
-          @apply absolute left-0 box-content inline-block w-4 bg-[var(--code-bg)] pl-4 pr-6 text-right content-[attr(line)];
-        }
-
-        &.highlight-line {
-          @apply ml-0 bg-transparent;
-
-          &::before {
-            @apply border-accent-500/40 border-r-4 pr-5 text-[var(--prism-color-base-secondary)];
-            @apply dark:border-accent-600/40;
-          }
-        }
-      }
-    }
-  }
-
-  .language-bash {
-    .code-line {
-      &::before {
-        @apply mr-3 inline-block content-['$'];
-      }
-    }
-  }
-
-  &__content {
-    @apply bg-[var(--code-bg)];
-
-    &:hover {
-      .mdx-code__copy-button {
-        @apply pointer-events-auto opacity-100;
-      }
-    }
-  }
-
-  &__copy-button {
-    @apply border-divider-light absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-lg border bg-white text-slate-600;
-    @apply dark:border-divider-dark dark:bg-slate-900 dark:text-slate-400;
-
-    svg {
-      @apply h-4 w-4;
-    }
-
-    &-message {
-      @apply bg-accent-600 text-accent-200 pointer-events-none absolute -left-16 -ml-2 w-16 translate-x-2 rounded-md px-2 py-1 text-xs font-bold opacity-0 transition;
-      @apply dark:bg-accent-300 dark:text-accent-900;
-
-      &-copied {
-        @apply translate-x-0 opacity-100;
-      }
-    }
-  }
-
-  &__footer {
-    @apply flex items-center justify-end border-t border-t-[var(--code-window)] px-2 text-xs text-slate-600;
-    @apply dark:text-slate-400;
-
-    &-item {
-      @apply flex h-7 items-center gap-1 px-2;
-    }
+@media (min-width: 768px) {
+  .mdx-gallery__item {
+    width: min(58%, 440px);
   }
 }
 
-.mdx-code-group {
-  &--tab {
-    @apply border-divider-light relative mt-4 mb-8 overflow-hidden rounded-xl border;
-    @apply dark:border-divider-dark;
-
-    .mdx-code-group__header-wrapper {
-      @apply p-3;
-    }
-
-    .mdx-code-group__header {
-      @apply border-divider-light flex h-8 w-fit rounded-lg border;
-      @apply dark:border-divider-dark;
-    }
-
-    .mdx-code-group__tab {
-      @apply border-divider-light flex h-full items-center justify-center gap-2 border-r px-4 text-xs font-bold;
-      @apply dark:border-divider-dark;
-      @apply ui-selected:bg-accent-600/[0.08] ui-selected:text-accent-600;
-      @apply dark:ui-selected:bg-accent-400/10 dark:ui-selected:text-accent-400;
-
-      &:first-child {
-        @apply rounded-l-lg;
-      }
-
-      &:last-child {
-        @apply rounded-r-lg border-none;
-      }
-
-      &:focus-visible {
-        @apply rounded-md;
-      }
-
-      svg {
-        @apply h-4 w-4;
-      }
-    }
-
-    .mdx-code-group__content {
-      @apply p-3 pt-0;
-
-      .mdx-code {
-        @apply static border-none;
-      }
-    }
-  }
-
-  &--files {
-    @apply border-divider-light mt-4 mb-8 overflow-hidden rounded-xl border bg-[var(--code-bg)] text-slate-400;
-    @apply dark:border-divider-dark;
-
-    .mdx-code-group__header {
-      @apply flex items-center bg-[var(--code-window)] pt-1.5 pl-2;
-    }
-
-    .mdx-code-group__file {
-      @apply relative flex h-10 items-center gap-2 rounded-t-lg rounded-b-none bg-transparent pl-3 pr-4 text-xs font-semibold text-slate-600;
-      @apply dark:text-slate-400;
-      @apply ui-selected:bg-[var(--code-bg)];
-
-      &-content {
-        @apply flex gap-2 rounded-sm px-2 py-0.5;
-      }
-
-      &:focus-visible {
-        @apply ring-0;
-
-        .mdx-code-group__file-content {
-          @apply ring-2 ring-slate-400;
-        }
-      }
-
-      svg {
-        @apply h-4 w-4;
-      }
-
-      &-bl {
-        @apply absolute bottom-0 left-0;
-
-        &::before {
-          @apply absolute bottom-0 left-[-12px] z-[2] h-3 w-3 rounded-br-md bg-[var(--code-window)] content-[''];
-        }
-
-        &::after {
-          @apply absolute bottom-0 left-[-12px] z-[1] h-3 w-3 bg-[var(--code-bg)] content-[''];
-        }
-      }
-
-      &-br {
-        @apply absolute bottom-0 right-0;
-
-        &::before {
-          @apply absolute bottom-0 right-[-12px] z-[2] h-3 w-3 rounded-bl-md bg-[var(--code-window)] content-[''];
-        }
-
-        &::after {
-          @apply absolute bottom-0 right-[-12px] z-[1] h-3 w-3 bg-[var(--code-bg)] content-[''];
-        }
-      }
-    }
-
-    .mdx-code-group__content {
-      .mdx-code {
-        @apply rounded-none border-none;
-      }
-    }
-  }
-
-  &__content {
-    .mdx-code {
-      @apply my-0;
-    }
-  }
+.mdx-gallery__item a {
+  @apply block;
+  text-decoration: none;
 }
 
-.mdx-code .inline-highlight,
-.mdx-inline-highlight {
-  @apply text-accent-600 bg-accent-500/10;
-  @apply dark:text-accent-300 dark:bg-accent-500/30;
-
-  &.blue {
-    @apply bg-blue-500/10 text-blue-700;
-    @apply dark:text-blue-300;
-  }
-
-  &.violet {
-    @apply bg-violet-500/10 text-violet-700;
-    @apply dark:text-violet-300;
-  }
+.mdx-gallery__item img {
+  @apply block h-auto w-full rounded-lg;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
 }
+
+.mdx-gallery__caption {
+  @apply mt-2 text-center text-sm leading-relaxed;
+  color: var(--color-text-muted);
+  text-indent: 0;
+}
+
+/* ========================================
+   表格
+   ======================================== */
 
 .mdx-table {
-  @apply border-divider-light mt-6 mb-8 w-full overflow-x-auto rounded-lg border text-sm;
-  @apply dark:border-divider-dark;
-
-  table {
-    @apply w-full;
-
-    thead {
-      tr {
-        @apply border-divider-light border-b;
-        @apply dark:border-divider-dark;
-
-        th {
-          @apply p-2 px-4 text-left;
-        }
-      }
-    }
-
-    tbody {
-      tr {
-        td {
-          @apply p-2 px-4 align-top;
-        }
-      }
-    }
-
-    th,
-    td {
-      &:first-child {
-        @apply sticky left-0 z-10 w-[120px] min-w-[120px] rounded-l-lg bg-white sm:w-[200px] sm:min-w-[200px];
-        @apply dark:bg-slate-900;
-      }
-    }
-  }
+  @apply my-6 w-full overflow-x-auto rounded border;
+  border-color: var(--color-border) !important;
 }
+
+.mdx-table table {
+  @apply min-w-full border-collapse;
+}
+
+.mdx-table thead {
+  background-color: var(--color-bg-tertiary);
+}
+
+.mdx-table th {
+  @apply border-b px-3 py-2.5 text-left text-xs font-semibold uppercase;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-tertiary);
+}
+
+.mdx-table td {
+  @apply border-b px-3 py-2.5;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   代码块
+   ======================================== */
+
+.mdx-code {
+  @apply relative my-6 overflow-hidden rounded border;
+  border-color: var(--color-border) !important;
+  background-color: var(--color-bg-secondary);
+}
+
+.mdx-code__toolbar {
+  @apply flex items-center justify-between gap-2 border-b px-3 py-2;
+  border-color: var(--color-border) !important;
+  background-color: var(--color-bg-tertiary);
+}
+
+.mdx-code__toolbar-dots {
+  @apply flex items-center gap-1.5;
+}
+
+.mdx-code__toolbar-dots span {
+  @apply h-2.5 w-2.5 rounded-full;
+}
+
+.mdx-code__toolbar-dots span:nth-child(1) { background: #D4A0A0; }
+.mdx-code__toolbar-dots span:nth-child(2) { background: #D4C090; }
+.mdx-code__toolbar-dots span:nth-child(3) { background: #A0C0A0; }
+
+.mdx-code__toolbar-label {
+  @apply truncate text-xs font-medium;
+  color: var(--color-text-muted);
+}
+
+.mdx-code pre {
+  @apply overflow-x-auto p-3.5 text-sm leading-relaxed;
+  font-family: var(--font-mono);
+  background: transparent;
+}
+
+.mdx-code pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.mdx-code__copy-button {
+  @apply flex h-7 w-7 items-center justify-center rounded text-xs;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.mdx-code__copy-button:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+}
+
+/* 代码组 */
+.mdx-code-group {
+  @apply my-6;
+}
+
+.mdx-code-group--tab {
+  @apply overflow-hidden rounded border;
+  border-color: var(--color-border) !important;
+}
+
+.mdx-code-group__header {
+  @apply flex border-b overflow-x-auto;
+  border-color: var(--color-border) !important;
+  background-color: var(--color-bg-tertiary);
+}
+
+.mdx-code-group__tab {
+  @apply flex items-center gap-1.5 whitespace-nowrap border-r px-3 py-2 text-sm font-medium;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-tertiary);
+  transition: all var(--transition-fast);
+}
+
+.mdx-code-group__tab:hover {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.mdx-code-group__tab--active {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.mdx-code-group__content {
+  @apply p-3.5;
+}
+
+/* ========================================
+   Callout 提示框
+   ======================================== */
 
 .mdx-callout {
-  @apply bg-accent-400/10 my-6 flex flex-col gap-2 rounded-xl p-4;
-  @apply md:gap-4 md:p-6;
-
-  blockquote {
-    @apply my-0;
-
-    &::before {
-      @apply bg-accent-300;
-      @apply dark:bg-accent-400/30;
-    }
-  }
-
-  &__header {
-    @apply text-accent-600 flex items-center gap-2 text-lg font-bold;
-    @apply md:gap-3 md:text-xl;
-    @apply dark:text-accent-400;
-
-    svg {
-      @apply h-5 w-5;
-      @apply md:h-6 md:w-6;
-    }
-  }
-
-  &--info {
-    @apply bg-blue-400/10;
-
-    .mdx-callout__header {
-      @apply text-blue-600;
-      @apply dark:text-blue-400;
-    }
-
-    blockquote {
-      &::before {
-        @apply bg-blue-300;
-        @apply dark:bg-blue-400/30;
-      }
-    }
-  }
-
-  &--warning {
-    @apply bg-amber-400/10;
-
-    .mdx-callout__header {
-      @apply text-amber-700;
-      @apply dark:text-amber-400;
-    }
-
-    blockquote {
-      &::before {
-        @apply bg-amber-300;
-        @apply dark:bg-amber-400/30;
-      }
-    }
-  }
-
-  &--danger {
-    @apply bg-red-400/10;
-
-    .mdx-callout__header {
-      @apply text-red-700;
-      @apply dark:text-red-400;
-    }
-
-    blockquote {
-      &::before {
-        @apply bg-red-300;
-        @apply dark:bg-red-400/30;
-      }
-    }
-  }
+  @apply relative my-6 rounded border p-4;
+  border-color: var(--color-border) !important;
+  background-color: var(--color-bg-tertiary);
 }
 
-.mdx-dnd {
-  @apply mt-6;
+.mdx-callout--info { border-left: 2px solid #5B8CBE !important; }
+.mdx-callout--warning { border-left: 2px solid #C29A3A !important; }
+.mdx-callout--danger { border-left: 2px solid #C2544A !important; }
+.mdx-callout--tip { border-left: 2px solid var(--color-accent) !important; }
 
-  .mdx-code {
-    @apply my-0;
+.mdx-callout__header {
+  @apply mb-2 flex items-center gap-1.5 text-sm font-semibold;
+  color: var(--color-text-secondary);
+}
+
+.mdx-callout__content {
+  @apply text-sm;
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   键盘按键
+   ======================================== */
+
+.mdx-kbd {
+  @apply inline-flex items-center justify-center rounded border px-1.5 py-0.5 text-xs font-medium;
+  font-family: var(--font-sans);
+  border-color: var(--color-border) !important;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Diff 代码差异
+   ======================================== */
+
+.diff-add { background-color: #ECF5E8; color: #5A7A4A; }
+.diff-remove { background-color: #F9E8E6; color: #B84A40; }
+
+.dark .diff-add { background-color: #2D3A26; color: #8CB880; }
+.dark .diff-remove { background-color: #3A2424; color: #D08880; }
+
+/* ========================================
+   响应式
+   ======================================== */
+
+@media (max-width: 640px) {
+  .mdx-contents {
+    font-size: 16px;
   }
-}
 
-.mdx-do {
-  .mdx-code {
-    @apply border-green-400/50;
-    @apply dark:border-green-900/50;
-  }
-}
+  .mdx-heading--h1 { @apply text-xl; }
+  .mdx-heading--h2 { @apply text-lg; }
+  .mdx-heading--h3 { @apply text-base; }
 
-.mdx-dont {
-  .mdx-code {
-    @apply border-red-400/50;
-    @apply dark:border-red-900/50;
-  }
-}
-
-@keyframes heading-target {
-  0%,
-  44%,
-  88.1%,
-  100% {
-    @apply origin-left;
-  }
-
-  0%,
-  100%,
-  88% {
-    transform: scaleX(0);
-  }
-
-  44.1%,
-  88% {
-    @apply origin-right;
-  }
-
-  33%,
-  44% {
-    transform: scaleX(1);
-  }
-}
-
-.diff-line {
-  display: flex;
-  align-items: center;
-  margin: 2px 0;
-}
-
-.diff-symbol {
-  width: 2em; /* 预留空间 */
-  text-align: center;
-  font-weight: bold;
-  user-select: none; /* 禁止选中符号 */
-}
-
-.diff-add {
-  background-color: #e6ffed; /* GitHub 绿色背景 */
-  color: green;
-}
-
-.diff-remove {
-  background-color: #ffe6e6; /* GitHub 红色背景 */
-  color: red;
-}
-
-.diff-text {
-  flex: 1;
+  .mdx-code__toolbar { @apply px-2.5 py-1.5; }
+  .mdx-code pre { @apply p-3 text-xs; }
 }

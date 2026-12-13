@@ -11,13 +11,19 @@ import type { PropsWithChildren, ReactNode } from "react";
 
 interface PageProps {
   frontMatter: TPageFrontMatter;
-  headerImage?: ReactNode;
+  headerDescription?: string;
+  /** 页头右侧元信息（如统计计数） */
+  headerMeta?: ReactNode;
+  /** 眉题行右侧元信息（如文章/图书计数） */
+  kickerMeta?: ReactNode;
 }
 
 function Page({
   frontMatter: { title, description, caption },
   children = null,
-  headerImage = null,
+  headerDescription = undefined,
+  headerMeta = null,
+  kickerMeta = null,
 }: PropsWithChildren<PageProps>) {
   const image = getPageOgImageUrl({
     caption,
@@ -31,11 +37,17 @@ function Page({
       <SkipNavigation skipTableOfContents={false} />
       <PageHeader
         title={title}
-        description={description}
+        description={headerDescription ?? description}
         caption={caption}
-        headerImage={headerImage}
+        headerMeta={headerMeta}
+        kickerMeta={kickerMeta}
       />
-      <div className={clsx("scroll-mt-[86px]")} id="main-contents">
+      <div
+        className={clsx(
+          "scroll-mt-[86px] overflow-x-clip overflow-y-visible pt-6 md:pt-8",
+        )}
+        id="main-contents"
+      >
         {children}
       </div>
     </>

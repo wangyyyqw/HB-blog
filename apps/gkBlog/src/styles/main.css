@@ -1,5 +1,6 @@
 @import "tailwindcss/base";
 @import "./base.css";
+@import "./print-effects.css";
 
 @import "tailwindcss/components";
 @import "./components.css";

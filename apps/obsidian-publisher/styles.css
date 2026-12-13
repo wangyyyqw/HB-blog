@@ -1,0 +1,254 @@
+.gp {
+  --gp-accent: #bb5727;
+  --gp-tint: color-mix(in srgb, var(--gp-accent) 9%, var(--background-primary));
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  overflow-wrap: anywhere;
+}
+.theme-dark .gp {
+  --gp-accent: #f6a46f;
+}
+.gp-modal {
+  width: min(590px, 96vw);
+  max-height: 90vh;
+}
+.gp-modal .modal-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.gp-body {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 2px 6px 12px 2px;
+}
+.gp button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+}
+.gp .gp-icon {
+  display: inline-flex;
+  align-items: center;
+}
+.gp button.mod-cta {
+  background: #b95021;
+  color: #fff;
+}
+.gp button.mod-cta:hover {
+  background: #9a411b;
+}
+.gp .gp-muted,
+.gp-center .gp-list {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.65;
+}
+.gp .gp-muted a {
+  display: inline-block;
+  margin-inline-start: 6px;
+}
+.gp .gp-url {
+  color: var(--gp-accent);
+  font-size: var(--font-ui-small);
+}
+.gp-head,
+.gp-row,
+.gp-tabs,
+.gp-actions,
+.gp-item,
+.gp-preview,
+.gp-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gp-head,
+.gp-item,
+.gp-actions {
+  justify-content: space-between;
+}
+.gp-head strong {
+  font-size: 1.15em;
+}
+.gp-stack,
+.gp-input {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.gp-input {
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-ui-small);
+}
+.gp-input input,
+.gp-input select,
+.gp-input textarea,
+.gp-search {
+  width: 100%;
+  min-height: 36px;
+  font-size: var(--font-ui-medium);
+}
+.gp-input textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+.gp-row {
+  align-items: end;
+  flex-wrap: wrap;
+}
+.gp-row .gp-input {
+  min-width: 120px;
+}
+.gp-cols,
+.gp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.gp-center {
+  padding: 16px;
+}
+.gp-grid {
+  margin: 22px 0;
+}
+.gp-grid button {
+  flex-direction: column;
+  height: 82px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.gp-grid button:hover,
+.gp .gp-tabs .is-active {
+  background: var(--gp-tint);
+  color: var(--gp-accent);
+}
+.gp-grid .gp-icon {
+  color: var(--gp-accent);
+  --icon-size: 22px;
+}
+.gp-center .gp-stack {
+  gap: 3px;
+}
+.gp-center .gp-stack button {
+  justify-content: flex-start;
+  background: none;
+  box-shadow: none;
+}
+.gp-center .gp-stack button:hover {
+  background: var(--background-modifier-hover);
+}
+.gp .gp-actions {
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+}
+.gp-tabs {
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gp-tabs button {
+  flex: 1;
+}
+.gp-list {
+  margin-top: 10px;
+}
+.gp-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.gp-item[hidden] {
+  display: none;
+}
+.gp-item strong {
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+}
+.gp-item > :last-child {
+  flex-shrink: 0;
+}
+.gp-card,
+.gp details,
+.gp-warn {
+  border: 1px solid var(--background-modifier-border);
+  padding: 14px;
+  border-radius: 10px;
+}
+.gp-card {
+  background: var(--background-secondary);
+}
+.gp-warn {
+  color: var(--gp-accent);
+  background: var(--gp-tint);
+}
+.gp summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.gp details[open] summary {
+  margin-bottom: 12px;
+}
+.gp details pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--font-ui-small);
+}
+.gp-preview img {
+  object-fit: cover;
+  border-radius: 5px;
+  width: 52px;
+  height: 52px;
+}
+.gp-preview .gp-book {
+  width: 88px;
+  height: 128px;
+}
+.gp-preview .gp-post {
+  width: 30%;
+  height: 90px;
+}
+.gp-article img {
+  max-width: 100%;
+}
+.gp-emoji {
+  font-size: 2rem;
+}
+.is-mobile .gp-modal {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0;
+}
+.is-mobile .gp-modal .modal-content {
+  flex: 1;
+}
+.is-mobile .gp-modal .gp-body {
+  flex: 1;
+}
+.is-mobile .gp button {
+  min-height: 44px;
+}
+.is-mobile .gp .gp-actions {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (max-width: 420px) {
+  .gp-row .gp-input {
+    flex-basis: 100%;
+  }
+  .gp .gp-cols {
+    grid-template-columns: 1fr;
+  }
+  .gp-actions button {
+    flex: 1;
+  }
+}

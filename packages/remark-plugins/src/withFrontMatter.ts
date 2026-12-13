@@ -1,5 +1,7 @@
+import fm from "front-matter";
 import { z } from "zod";
 
+import { estimateWordCount } from "./estimateWordCount";
 import { getFrontMatter } from "./utils";
 
 const dateRegex = /^\d{4}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$/;
@@ -16,11 +18,14 @@ const PostFrontMatter = z.object({
   lang: z.enum(["zh", "en"]),
   tags: z.array(z.string()).min(2).max(5),
   category: z.string(),
+  cover: z.string().min(1),
+  wordCount: z.number().int().nonnegative().optional(),
+  listed: z.boolean().default(true),
 });
 
 const ProjectFrontMatter = z.object({
-  githubUrl: z.string().url().optional(),
-  npmUrl: z.string().url().optional(),
+  githubUrl: z.url().optional(),
+  npmUrl: z.url().optional(),
   type: z.enum(["package"]).default("package"),
 });
 
@@ -31,7 +36,8 @@ const validate = (schema, data) => {
     if (err instanceof z.ZodError) {
       throw new Error(JSON.stringify(err.issues, null, 2));
     }
-    throw err;
+
+    return null;
   }
 };
 
@@ -51,7 +57,12 @@ const withFrontMatter = () => (_tree, file) => {
      */
     case "Post": {
       const post = validate(PostFrontMatter, data);
-      frontMatter = { ...base, ...post };
+      const { body } = fm(file.value);
+      frontMatter = {
+        ...base,
+        ...post,
+        wordCount: post.wordCount ?? estimateWordCount(body),
+      };
       break;
     }
     /**

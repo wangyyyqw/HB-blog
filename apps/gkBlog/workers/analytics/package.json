@@ -1,0 +1,22 @@
+{
+  "name": "gkblog-analytics-worker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.107.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "sharp": "0.35.5",
+      "undici": "7.30.1",
+      "ws@8": "8.23.0"
+    }
+  }
+}

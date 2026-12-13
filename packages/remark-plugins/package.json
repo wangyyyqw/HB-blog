@@ -18,13 +18,13 @@
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "slug": "^10.0.0",
-    "zod": "^3.24.4"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/slug": "^5.0.9",
     "eslint-config-typescript": "workspace:*",
     "tsconfig": "workspace:*",
-    "tsup": "^8.4.0",
+    "tsup": "^8.5.1",
     "unified": "^11.0.5"
   }
 }

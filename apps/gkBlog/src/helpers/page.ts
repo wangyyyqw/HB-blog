@@ -1,12 +1,10 @@
-import { getBaseUrl, getParams } from "@/helpers/url";
+import { toAbsoluteUrl } from "./url";
 
 import type { TPageOgImage } from "@/types";
 
-export const getPageOgImageUrl = ({
-  caption,
-  title,
-  description,
-}: TPageOgImage) => ({
+// 保留参数签名，后续补页面级 OG 图时不用改调用方。
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const getPageOgImageUrl = (_data: TPageOgImage) => ({
   // 在静态导出模式下，返回默认图片或空字符串
-  default: "/default-og-image.png", // 替换为默认的 OG 图片路径
+  default: toAbsoluteUrl("/assets/images/coverImage.jpg"),
 });

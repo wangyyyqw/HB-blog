@@ -2,23 +2,23 @@ import { useRouter } from "next/router";
 import { JSX, useEffect } from "react";
 
 interface ColorAccentProviderProps {
-  defaultScheme?: "violet" | "blue";
   children: JSX.Element;
 }
 
-function ColorAccentProvider({
-  defaultScheme = "violet",
-  children,
-}: ColorAccentProviderProps) {
+/**
+ * 主题色调 Provider
+ *
+ * 根据路由路径动态切换 data-accent 属性：
+ * - /work/ 路径下的页面使用 blue 色调
+ * - 其他页面使用 violet 色调
+ */
+function ColorAccentProvider({ children }: ColorAccentProviderProps) {
   const { pathname } = useRouter();
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-accent", defaultScheme);
-
-    if (pathname.includes("/work/")) {
-      document.documentElement.setAttribute("data-accent", "blue");
-    }
-  }, [pathname, defaultScheme]);
+    const accent = pathname.includes("/work/") ? "blue" : "violet";
+    document.documentElement.setAttribute("data-accent", accent);
+  }, [pathname]);
 
   return children;
 }

@@ -22,3 +22,4 @@ const remarkPlugins = {
 };
 
 export default remarkPlugins;
+export { plugins };

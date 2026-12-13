@@ -33,26 +33,72 @@ export const addContent = (tree, content) => {
   });
 };
 
+const getNodeText = (node) => {
+  if (!node) return "";
+
+  if (typeof node.value === "string") {
+    return node.value;
+  }
+
+  if (Array.isArray(node.children)) {
+    return node.children.map((child) => getNodeText(child)).join("");
+  }
+
+  return "";
+};
+
+const createSlugResolver = () => {
+  const slugCounts = new Map<string, number>();
+
+  return (title, index) => {
+    const baseSlug = slug(title, { lower: true }) || `section-${index + 1}`;
+    const currentCount = slugCounts.get(baseSlug) || 0;
+    const nextCount = currentCount + 1;
+
+    slugCounts.set(baseSlug, nextCount);
+
+    return nextCount === 1 ? baseSlug : `${baseSlug}-${nextCount}`;
+  };
+};
+
+const visitDepthFirst = (node, visitor) => {
+  visitor(node);
+  if (!Array.isArray(node.children)) {
+    return;
+  }
+  for (const child of node.children) {
+    visitDepthFirst(child, visitor);
+  }
+};
+
+/** 遍历整棵 MDX 树，避免标题被包在 JSX 容器里时无法进入目录 */
 export const getTableOfContents = (tree) => {
   const contents = [];
+  const resolveSlug = createSlugResolver();
 
-  for (let nodeIndex = 0; nodeIndex < tree.children.length; nodeIndex++) {
-    const node = tree.children[nodeIndex];
-
-    if (node.type === "heading" && [2, 3].includes(node.depth)) {
-      const depth = node.depth - 1;
-      const title = node.children
-        .filter((n) => n.type === "text")
-        .map((n) => n.value)
-        .join("");
-
-      contents.push({
-        title,
-        slug: slug(title),
-        depth,
-      });
+  visitDepthFirst(tree, (node) => {
+    if (node.type !== "heading" || ![2, 3].includes(node.depth)) {
+      return;
     }
-  }
+
+    const depth = node.depth - 1;
+    const title = getNodeText(node).trim();
+    const headingSlug = resolveSlug(title, contents.length);
+
+    node.data = node.data || {};
+    node.data.hProperties = {
+      ...(node.data.hProperties || {}),
+      id: headingSlug,
+      "data-ss": headingSlug,
+      "data-ss-mt": 96,
+    };
+
+    contents.push({
+      title,
+      slug: headingSlug,
+      depth,
+    });
+  });
 
   return contents;
 };

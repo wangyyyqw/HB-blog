@@ -1,9 +1,9 @@
 import { useRouter } from "next/router";
 
-import { getBaseUrl } from "@/helpers/url";
+import { getBaseUrl, normalizeRouteHref } from "@/helpers/url";
 
 export default function useCurrentUrl() {
-  const { pathname } = useRouter();
+  const { asPath, pathname } = useRouter();
 
-  return `${getBaseUrl()}${pathname}`;
+  return `${getBaseUrl()}${normalizeRouteHref(asPath || pathname)}`;
 }

@@ -7,8 +7,8 @@ import withInlineHighlights from "./withInlineHighlights";
 import type { PluggableList } from "unified";
 
 const plugins: PluggableList = [
-  rehypePrismPlus,
   rehypeKatex,
+  [rehypePrismPlus, { ignoreMissing: true }],
   withInlineHighlights,
   withCodeAttributes,
 ];
@@ -18,3 +18,4 @@ const rehypePlugins = {
 };
 
 export default rehypePlugins;
+export { plugins };

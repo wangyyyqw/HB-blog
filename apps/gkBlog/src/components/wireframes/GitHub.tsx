@@ -18,8 +18,7 @@ function GitHubWireframe({
   return (
     <div
       className={clsx(
-        "h-full w-full bg-white p-4 text-sm text-slate-600",
-        "dark:bg-slate-900 dark:text-slate-400",
+        "h-full w-full bg-[var(--color-bg-elevated)] p-4 text-sm text-[var(--color-text-secondary)]",
       )}
     >
       <div className={clsx("flex items-center gap-1")}>
@@ -27,7 +26,7 @@ function GitHubWireframe({
           <SkeletonSm />
         </div>
         {author ? (
-          <div className={clsx("-mt-0.5 text-blue-700", "dark:text-blue-500")}>
+          <div className={clsx("-mt-0.5 text-[var(--color-accent)]")}>
             {author}
           </div>
         ) : (
@@ -36,8 +35,7 @@ function GitHubWireframe({
         <div className={clsx("-mt-0.5")}>/</div>
         <div
           className={clsx(
-            "-mt-0.5 font-bold text-blue-700",
-            "dark:font-semibold dark:text-blue-500",
+            "-mt-0.5 font-bold text-[var(--color-accent)]",
           )}
         >
           {repository}
@@ -79,8 +77,7 @@ function GitHubWireframe({
       <div className={clsx("mt-6 flex gap-2")}>
         <div
           className={clsx(
-            "border-divider-light flex h-8 flex-1 items-center justify-center rounded-lg border",
-            "dark:border-divider-dark",
+            "flex h-8 flex-1 items-center justify-center border border-[var(--color-border)]",
           )}
         >
           <div className={clsx("flex items-center gap-1")}>
@@ -90,8 +87,7 @@ function GitHubWireframe({
         </div>
         <div
           className={clsx(
-            "border-divider-light flex h-8 flex-1 items-center justify-center rounded-lg border",
-            "dark:border-divider-dark",
+            "flex h-8 flex-1 items-center justify-center border border-[var(--color-border)]",
           )}
         >
           <div className={clsx("flex items-center gap-1")}>
@@ -109,7 +105,7 @@ function GitHubWireframe({
         <div className={clsx("-mb-[2px] flex h-12")}>
           <div
             className={clsx(
-              "flex items-center gap-1 border-b-[3px] border-amber-400 px-6 dark:border-amber-900",
+              "flex items-center gap-1 border-b-[3px] border-[var(--color-accent)] px-6",
             )}
           >
             <SkeletonSm />

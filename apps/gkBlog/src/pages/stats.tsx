@@ -1,15 +1,15 @@
 import { GetStaticProps } from "next";
 
-import { getSortedPosts } from "@/lib/posts";
 import StatsContents from "@/contents/stats";
 import Page from "@/contents-layouts/Page";
+import { getSortedPosts } from "@/data-layer/repositories/post-repository";
 
 import type { Stats } from "@/contents/stats";
 
 export const getStaticProps: GetStaticProps = async () => {
   const allPostsData = getSortedPosts();
 
-  const posts = allPostsData.map(({ slug, frontMatter: fm }) => ({
+  const posts = allPostsData.map(({ frontMatter: fm }) => ({
     date: fm.date,
     title: fm.title,
     wordCount: fm.wordCount || 0,
@@ -21,7 +21,7 @@ export const getStaticProps: GetStaticProps = async () => {
     posts.reduce(
       (acc, post) => {
         const year = new Date(post.date).getFullYear().toString();
-        if (year === "NaN") return;
+        if (year === "NaN") return acc;
         acc[year] = (acc[year] || 0) + 1;
         return acc;
       },
@@ -69,7 +69,8 @@ function StatsPage({ stats }: { stats: Stats }) {
     <Page
       frontMatter={{
         title: "网站统计数据",
-        description: `一些网站文章数据的统计`,
+        description: "落笔有痕，岁月有数。每一个数字，都是一次认真地写、安静地读。",
+        caption: "数据",
       }}
     >
       <StatsContents initialStats={stats} />

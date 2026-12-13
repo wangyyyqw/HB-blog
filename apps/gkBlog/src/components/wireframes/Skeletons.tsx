@@ -16,8 +16,7 @@ export function SkeletonSm({
   return (
     <div
       className={clsx(
-        "flex h-4 items-center rounded-md bg-slate-200/80",
-        "dark:bg-slate-100/5",
+        "flex h-4 items-center bg-[var(--color-bg-tertiary)]",
       )}
       style={{ width: w }}
     >
@@ -33,8 +32,7 @@ export function SkeletonMd({
   return (
     <div
       className={clsx(
-        "flex h-6 items-center rounded-lg bg-slate-200/80",
-        "dark:bg-slate-100/5",
+        "flex h-6 items-center bg-[var(--color-bg-tertiary)]",
       )}
       style={{ width: w }}
     >

@@ -14,37 +14,44 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-sans, "")', ...defaultTheme.fontFamily.sans],
         mono: ['var(--font-mono, "")', ...defaultTheme.fontFamily.mono],
+        // 报头衬线体：用于大标题、期刊序号
+        display: ['var(--font-display, "")', "Georgia", "serif"],
+        // 等宽标签体：用于刊号、日期、栏目名
+        label: ['var(--font-label, "")', ...defaultTheme.fontFamily.mono],
+        serif: [
+          'var(--font-serif, "")',
+          '"Source Han Serif SC"',
+          '"Source Han Serif CN"',
+          '"Noto Serif SC"',
+          '"Noto Serif CJK SC"',
+          '"Songti SC"',
+          '"STSong"',
+          '"SimSun"',
+          'serif',
+        ],
       },
       colors: {
         divider: {
-          light: "#e2e8f0",
-          dark: "#1e293b",
+          light: colors.stone[200],
+          dark: colors.stone[700],
         },
       },
       animation: {
-        "bounce-x": "bounce-x 1s infinite",
-        marquee: "marquee var(--duration) linear infinite",
-        "marquee-vertical": "marquee-vertical var(--duration) linear infinite",
+        "fade-in": "fade-in 0.3s ease-out",
+        "slide-up": "slide-up 0.3s ease-out",
       },
       keyframes: {
-        "bounce-x": {
-          "0%, 100%": {
-            transform: "translateX(25%)",
-            animationTimingFunction: "cubic-bezier(0.8, 0, 1, 1)",
-          },
-          "50%": {
-            transform: "translateX(0)",
-            animationTimingFunction: "cubic-bezier(0, 0, 0.2, 1)",
-          },
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
         },
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(calc(-100% - var(--gap)))" },
+        "slide-up": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
-        "marquee-vertical": {
-          from: { transform: "translateY(0)" },
-          to: { transform: "translateY(calc(-100% - var(--gap)))" },
-        },
+      },
+      transitionTimingFunction: {
+        'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
       },
     },
   },
@@ -69,8 +76,8 @@ module.exports = {
     },
     require("@headlessui/tailwindcss"),
     require("tailwindcss-accent")({
-      colors: ["slate", "emerald", "stone", "rose"],
-      root: "emerald",
+      colors: ["slate", "stone"],
+      root: "stone",
     }),
   ],
 };

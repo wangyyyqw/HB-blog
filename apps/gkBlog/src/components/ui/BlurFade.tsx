@@ -1,69 +1,32 @@
-import { AnimatePresence, m, useInView, Variants } from "framer-motion";
-import { useRef } from "react";
-
-type MarginValue = `${number}${"px" | "%"}`;
-type MarginType =
-  | MarginValue
-  | `${MarginValue} ${MarginValue}`
-  | `${MarginValue} ${MarginValue} ${MarginValue}`
-  | `${MarginValue} ${MarginValue} ${MarginValue} ${MarginValue}`;
+import { m } from "framer-motion";
+import { memo } from "react";
 
 interface BlurFadeProps {
   children: React.ReactNode;
-  className?: string;
-  variant?: {
-    hidden: { y: number };
-    visible: { y: number };
-  };
-  duration?: number;
   delay?: number;
   yOffset?: number;
   inView?: boolean;
-  inViewMargin?: MarginType;
-  blur?: string;
 }
 
 function BlurFade({
   children,
-  className = "",
-  variant = undefined,
-  duration = 0.4,
   delay = 0,
   yOffset = 6,
   inView = false,
-  inViewMargin = "-50px",
-  blur = "6px",
 }: BlurFadeProps) {
-  const ref = useRef(null);
-  const inViewResult = useInView(ref, { once: true, margin: inViewMargin });
-  const isInView = !inView || inViewResult;
-
-  const defaultVariants: Variants = {
-    hidden: { y: yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { y: -yOffset, opacity: 1, filter: `blur(0px)` },
-  };
-
-  const combinedVariants = variant || defaultVariants;
-
+  // 静态 HTML 始终清晰可读，进入视口时只做轻微位移。
   return (
-    <AnimatePresence>
-      <m.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: 0.04 + delay,
-          duration,
-          ease: "easeOut",
-        }}
-        className={className}
-      >
-        {children}
-      </m.div>
-    </AnimatePresence>
+    <m.div
+      data-reveal
+      initial={{ y: yOffset }}
+      animate={inView ? undefined : { y: 0 }}
+      whileInView={inView ? { y: 0 } : undefined}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ delay: 0.04 + delay, duration: 0.3, ease: "easeOut" }}
+    >
+      {children}
+    </m.div>
   );
 }
 
-export default BlurFade;
+export default memo(BlurFade);

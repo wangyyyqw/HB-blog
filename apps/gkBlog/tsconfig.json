@@ -2,11 +2,12 @@
   "extends": "../../packages/tsconfig/nextjs.json",
   "compilerOptions": {
     "baseUrl": "./src",
+    "moduleResolution": "bundler",
     "paths": {
       "@/*": ["*"],
       "@public/*": ["../public/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "workers", ".next", "out"]
 }

@@ -1,17 +1,18 @@
-import clsx from "clsx";
-import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useDeferredValue, useState } from "react";
 
-import Sidebar from "@/components/sidebar/Sidebar";
+import { SearchIcon } from "@/components/Icons";
+import Pagination from "@/components/Pagination";
+import BlurFade from "@/components/ui/BlurFade";
 
-import useContentMeta from "@/hooks/useContentMeta";
+import useRoutedPagination from "@/hooks/useRoutedPagination";
 
-import PostPreview from "@/contents/blog/PostPreview";
+import { relativeTime } from "@/helpers/date";
+import { formatDate } from "@/helpers/post";
 
 import type { TPostFrontMatter } from "@/types";
 
-const PINNED_POST = "how-i-built-my-blog";
-const POSTS_PER_PAGE = 10;
+const POSTS_PER_PAGE = 12;
 
 export type BlogContentsProps = {
   posts: Array<{
@@ -22,228 +23,213 @@ export type BlogContentsProps = {
   tags?: Record<string, number>;
 };
 
-type TPostPreview = TPostFrontMatter & {
-  slug: string;
-  cover?: string;
-};
-
 function BlogContents({
   posts,
   categories = [],
   tags = {},
 }: BlogContentsProps) {
-  useContentMeta();
-  const router = useRouter();
-  const [currentPage, setCurrentPage] = useState(1);
-
-  let pinnedPost: TPostPreview;
-  const postsPreview: Array<TPostPreview> = [];
-
-  posts.forEach(({ slug, frontMatter }) => {
-    const preview: TPostPreview = {
-      slug,
-      ...frontMatter,
-    };
-
-    if (slug === PINNED_POST) {
-      pinnedPost = preview;
-    } else {
-      postsPreview.push(preview);
-    }
-  });
-
+  const [searchValue, setSearchValue] = useState("");
+  const deferredSearchValue = useDeferredValue(searchValue);
+  const postsPreview = posts.map(({ slug, frontMatter }) => ({
+    slug,
+    ...frontMatter,
+  }));
+  const normalizedQuery = deferredSearchValue.trim().toLowerCase();
+  const filteredPosts = normalizedQuery
+    ? postsPreview.filter((post) =>
+        [
+          post.title,
+          post.description,
+          post.category,
+          ...(post.tags || []),
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(normalizedQuery),
+      )
+    : postsPreview;
   const totalPages = Math.ceil(postsPreview.length / POSTS_PER_PAGE);
+  const { currentPage, handlePageChange } = useRoutedPagination({
+    totalPages,
+    basePath: "/blog",
+  });
   const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
-  const endIndex = startIndex + POSTS_PER_PAGE;
-  const currentPosts = postsPreview.slice(startIndex, endIndex);
-
-  useEffect(() => {
-    const queryPage = router.query.page;
-    if (queryPage) {
-      const page = Number.parseInt(queryPage as string, 10);
-      if (page >= 1 && page <= totalPages) {
-        setCurrentPage(page);
-      } else {
-        setCurrentPage(1);
-      }
-    } else {
-      setCurrentPage(1);
-    }
-  }, [router.query.page, totalPages]);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-    router.push(`/blog?page=${page}`);
-  };
-
-  const renderPageButtons = () => {
-    const buttons = [];
-    for (let i = 1; i <= totalPages; i += 1) {
-      if (
-        i === 1 ||
-        i === totalPages ||
-        (i >= currentPage - 1 && i <= currentPage + 1)
-      ) {
-        buttons.push(
-          <button
-            type="button"
-            key={i}
-            style={{
-              padding: "0 15px",
-              backgroundColor: i === currentPage ? "#3B82F6" : "#E5E7EB",
-              color: i === currentPage ? "white" : "black",
-              border: "none",
-              borderRadius: "12px",
-              cursor: "pointer",
-              transition: "background-color 0.3s",
-            }}
-            onClick={() => handlePageChange(i)}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "#D1D5DB";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor =
-                i === currentPage ? "#3B82F6" : "#E5E7EB";
-            }}
-          >
-            {i}
-          </button>,
-        );
-      } else if (
-        buttons[buttons.length - 1]?.key !== "..." &&
-        (i === 2 ||
-          i === totalPages - 1 ||
-          i === currentPage - 2 ||
-          i === currentPage + 2)
-      ) {
-        buttons.push(<span key="...">...</span>);
-      }
-    }
-    return buttons;
-  };
+  const paginatedPosts = postsPreview.slice(startIndex, startIndex + POSTS_PER_PAGE);
+  const visiblePosts = normalizedQuery ? filteredPosts : paginatedPosts;
+  const topTags = Object.entries(tags)
+    .sort(([, countA], [, countB]) => countB - countA)
+    .slice(0, 12);
 
   return (
-    <div
-      className={clsx("content-wrapper flex flex-col gap-8 mx-auto w-[100%]")}
-    >
-      <div className={clsx("flex flex-col gap-6 md:flex-row")}>
-        {/* 侧边栏 */}
-        <div className={clsx("hidden md:block md:w-64")}>
-          <div className={clsx("sticky top-24", "space-y-6")}>
-            <Sidebar
-              show={[
-                "tags",
-                "categories",
-                "recentArticles",
-                "recentComments",
-                "publicAccount",
-              ]}
-              categories={categories}
-              tags={tags}
-              latestArticles={postsPreview.slice(0, 5).map((p) => ({
-                title: p.title,
-                url: `/blog/${p.slug}`,
-                cover: p.cover,
-              }))}
-            />
-          </div>
+    <div className="content-wrapper pb-24">
+      <div className="grid gap-12 xl:grid-cols-[1fr_280px]">
+        {/* 主内容区 */}
+        <div>
+          {/* 文章列表 */}
+          <section>
+            <div className="mb-8">
+              {/* 搜索框 */}
+              <div id="blog-search" className="relative scroll-mt-24">
+                <SearchIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" style={{ color: "var(--color-text-muted)" }} />
+                <input
+                  id="blog-search-input"
+                  type="search"
+                  aria-label="搜索文章"
+                  value={searchValue}
+                  onChange={(event) => setSearchValue(event.target.value)}
+                  placeholder="搜索文章..."
+                  className="input-control"
+                />
+              </div>
+              {normalizedQuery ? (
+                <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)", fontFamily: "var(--font-label)", letterSpacing: "0.08em" }}>
+                  找到 {filteredPosts.length} 篇匹配
+                </p>
+              ) : null}
+            </div>
+
+            {visiblePosts.length > 0 ? (
+              <div className="mt-6">
+                {visiblePosts.map((post, index) => {
+                  // 搜索时序号从 1 开始；分页时反映文章在归档中的真实位置
+                  const serialNo = normalizedQuery
+                    ? index + 1
+                    : startIndex + index + 1;
+                  const seqNo = String(serialNo).padStart(2, "0");
+                  return (
+                    <BlurFade key={post.slug} inView delay={index * 0.035} yOffset={8}>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="group grid grid-cols-[2rem_1fr] items-start gap-x-3 gap-y-2 border-t py-5 transition-colors md:gap-x-7 md:py-6 lg:grid-cols-[2.5rem_1fr] lg:gap-x-6"
+                        style={{ borderColor: "var(--color-border)" }}
+                      >
+                        {/* 期刊序号：大号淡色衬线数字 */}
+                        <span className="serial text-center text-[1.7rem] leading-none transition-all duration-200 group-hover:opacity-100 group-hover:text-[var(--color-accent)] sm:text-[2.2rem] lg:mt-0.5">
+                          {seqNo}
+                        </span>
+
+                        {/* 文字区 */}
+                        <div className="min-w-0">
+                          <div
+                            className="mb-1.5 flex flex-wrap items-center gap-2"
+                            style={{
+                              fontFamily: "var(--font-label)",
+                              fontSize: "0.6875rem",
+                              letterSpacing: "0.08em",
+                              textTransform: "uppercase",
+                              color: "var(--color-text-muted)",
+                            }}
+                          >
+                            <span style={{ color: "var(--color-accent)", fontWeight: 600 }}>
+                              {post.category}
+                            </span>
+                            <time dateTime={post.date}>{formatDate(post.date)}</time>
+                            <span style={{ opacity: 0.3 }}>·</span>
+                            <span>{relativeTime(post.date)}</span>
+                          </div>
+
+                          <h3
+                            className="font-display text-[1.15rem] font-bold leading-[1.18] tracking-[-0.025em] transition-colors duration-150 group-hover:text-[var(--color-accent)] sm:text-[1.3rem]"
+                            style={{ color: "var(--color-text-primary)" }}
+                          >
+                            {post.title}
+                          </h3>
+
+                          <p
+                            className="mt-1.5 font-serif text-sm leading-[1.75] line-clamp-2"
+                            style={{ color: "var(--color-text-tertiary)" }}
+                          >
+                            {post.description}
+                          </p>
+
+                          <div className="mt-2.5 flex flex-wrap gap-1.5">
+                            {post.tags.slice(0, 3).map((tag) => (
+                              <span key={tag} className="tag">
+                                #{tag}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </Link>
+                    </BlurFade>
+                  );
+                })}
+                {/* 尾线 */}
+                <div className="rule-hairline" />
+              </div>
+            ) : (
+              <div className="empty-state">
+                <div className="empty-state__icon">📭</div>
+                <h3 className="empty-state__title">没有找到相关文章</h3>
+                <p className="empty-state__description">
+                  尝试使用其他关键词搜索
+                </p>
+              </div>
+            )}
+          </section>
+
+          {/* 分页 */}
+          {!normalizedQuery && totalPages > 1 && (
+            <div className="mt-12">
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          )}
         </div>
 
-        {/* 主内容 */}
-        <div className={clsx("flex-1")}>
-          {pinnedPost && (
-            <div
-              className={clsx(
-                "mb-8 flex items-start gap-4",
-                "md:mb-12 md:gap-6",
-              )}
-            >
-              <div className={clsx("flex-1")}>
-                <PostPreview
-                  pinned
-                  slug={pinnedPost.slug}
-                  category={pinnedPost.category}
-                  title={pinnedPost.title}
-                  description={pinnedPost.description}
-                  date={pinnedPost.date}
-                  lang={pinnedPost.lang}
-                  tags={pinnedPost.tags}
-                  views={pinnedPost.views}
-                  shares={pinnedPost.shares}
-                  cover={pinnedPost.cover}
-                />
+        {/* 侧边栏 */}
+        <aside className="space-y-8 xl:sticky xl:top-24 xl:self-start">
+          {/* 分类 */}
+          {categories.length > 0 && (
+            <div className="sidebar__section">
+              <h3 className="sidebar__title">分类</h3>
+              <div className="flex flex-wrap gap-2">
+                {categories.map((category) => (
+                  <Link
+                    key={category}
+                    href={`/blog/category/${category}`}
+                    className="tag"
+                  >
+                    {category}
+                  </Link>
+                ))}
               </div>
             </div>
           )}
 
-          {currentPosts.map(
-            ({
-              slug,
-              category,
-              title,
-              description,
-              date,
-              lang,
-              tags: postTags,
-              views,
-              shares,
-              cover,
-            }) => (
-              <div
-                key={slug}
-                className={clsx(
-                  "mb-8 flex items-start gap-4",
-                  "md:mb-4 md:gap-6",
-                )}
-              >
-                <div className={clsx("flex-1")}>
-                  <PostPreview
-                    slug={slug}
-                    category={category}
-                    title={title}
-                    description={description}
-                    date={date}
-                    lang={lang}
-                    tags={postTags}
-                    views={views}
-                    shares={shares}
-                    cover={cover}
-                  />
-                </div>
+          {/* 标签 */}
+          {topTags.length > 0 && (
+            <div className="sidebar__section">
+              <h3 className="sidebar__title">标签</h3>
+              <div className="tags-list">
+                {topTags.map(([tag, count]) => (
+                  <Link
+                    key={tag}
+                    href={`/blog/tag/${tag}`}
+                    className="tag"
+                  >
+                    #{tag}
+                    <span className="ml-1 text-xs opacity-60">({count})</span>
+                  </Link>
+                ))}
               </div>
-            ),
+            </div>
           )}
-        </div>
-      </div>
 
-      {/* 分页按钮 */}
-      <div className="mt-8 flex flex-col items-center">
-        <div className="flex justify-center space-x-2">
-          <button
-            type="button"
-            className={clsx("btn rounded-md px-4 py-2", {
-              "cursor-not-allowed opacity-50": currentPage === 1,
-            })}
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-          >
-            上一页
-          </button>
-
-          {renderPageButtons()}
-
-          <button
-            type="button"
-            className={clsx("btn rounded-md px-4 py-2", {
-              "cursor-not-allowed opacity-50": currentPage === totalPages,
-            })}
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-          >
-            下一页
-          </button>
-        </div>
-        <div className="mt-2 text-center text-sm">{`第 ${currentPage} 页，共 ${totalPages} 页`}</div>
+          {/* 统计信息 */}
+          <div className="sidebar__section">
+            <h3 className="sidebar__title">关于</h3>
+            <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+              共 {posts.length} 篇文章
+            </p>
+            <p className="mt-1 text-sm" style={{ color: "var(--color-text-muted)" }}>
+              最后更新于 {relativeTime(postsPreview[0]?.date)}
+            </p>
+          </div>
+        </aside>
       </div>
     </div>
   );

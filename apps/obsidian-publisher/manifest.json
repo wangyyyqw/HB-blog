@@ -1,0 +1,9 @@
+{
+  "id": "hb-blog-publisher",
+  "name": "HB 博客发布助手",
+  "version": "1.0.0",
+  "minAppVersion": "1.11.4",
+  "author": "HB-blog",
+  "description": "从笔记库预览并发布文章、图书、推荐与致谢，跟踪网站部署结果。",
+  "isDesktopOnly": false
+}

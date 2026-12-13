@@ -1,3 +1,38 @@
+/* 度量卡：刊号标签 + 报头大数字 */
+.stat-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 5.5rem;
+}
+
+.stat-metric__label {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.stat-metric__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 768px) {
+  .stat-metric__value {
+    font-size: 2.125rem;
+  }
+}
+
 /* 热力图样式 */
 .heatmap-container {
   width: 100%;
@@ -14,77 +49,83 @@
   margin-right: 2px;
 }
 
+/* 移动端 6 个月视图：收窄周间距，让热力图尽量在 390px 内完整展示 */
+@media (max-width: 767px) {
+  .heatmap_week {
+    margin-right: 1px;
+  }
+}
+
 .heatmap_day {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: 0;
   position: relative;
 }
 
+/* 超小屏：缩小格子，保证 6 个月视图无需横向滚动 */
+@media (max-width: 389px) {
+  .heatmap_day {
+    width: 9px;
+    height: 9px;
+  }
+
+  .heatmap_week {
+    margin-right: 0;
+  }
+}
+
+/* 热力图色阶：报纸朱红套印，从纸面到满版油墨 */
 .heatmap_day_level_0 {
-  background-color: #ebedf0;
+  background-color: #e7e1d0;
 }
 
 .dark .heatmap_day_level_0 {
-  background-color: #2d333b;
+  background-color: #2a251c;
 }
 
 .heatmap_day_level_1 {
-  background-color: #9be9a8;
+  background-color: #f0c1b2;
 }
 
 .dark .heatmap_day_level_1 {
-  background-color: #0e6e33;
+  background-color: #552619;
 }
 
 .heatmap_day_level_2 {
-  background-color: #40c463;
+  background-color: #e8927c;
 }
 
 .dark .heatmap_day_level_2 {
-  background-color: #18a957;
+  background-color: #86351f;
 }
 
 .heatmap_day_level_3 {
-  background-color: #30a14e;
+  background-color: #d95f40;
 }
 
 .dark .heatmap_day_level_3 {
-  background-color: #2ed16c;
+  background-color: #b94525;
 }
 
 .heatmap_day_level_4 {
-  background-color: #216e39;
+  background-color: #c0341d;
 }
 
 .dark .heatmap_day_level_4 {
-  background-color: #4ae883;
+  background-color: #e4674a;
 }
 
 .heatmap_tooltip {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  margin-bottom: 5px;
+  position: fixed;
   padding: 4px 8px;
-  background-color: #24292e;
-  color: white;
-  border-radius: 4px;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: 0;
   font-size: 12px;
   white-space: nowrap;
-  z-index: 10;
-}
-
-.heatmap_tooltip::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 5px;
-  border-style: solid;
-  border-color: #24292e transparent transparent transparent;
+  z-index: 9999;
+  pointer-events: none;
 }
 
 /* 柱形图样式 */
@@ -146,6 +187,28 @@
   transition: 0.3s;
 }
 
+/* 标签名：浅色主题用深墨块，暗色主题反转为抬升底色，保证文字始终可读 */
+.tag-cloud-tag {
+  background-color: #25211a;
+  color: var(--color-paper);
+}
+
+.dark .tag-cloud-tag {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+/* 计数块：与标签名形成次级对比 */
+.tag-cloud-count {
+  background-color: var(--color-text-muted);
+  color: var(--color-paper);
+}
+
+.dark .tag-cloud-count {
+  background-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
 .tag-cloud-tags a {
   transition: all 0.2s ease;
 }
@@ -157,10 +220,10 @@
 .tags-shields {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  box-shadow: 2px 2px 0 var(--color-ink);
   transition: box-shadow 0.2s ease;
 }
 
 .tags-shields:hover {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  box-shadow: 3px 3px 0 var(--color-ink);
 }

@@ -26,28 +26,40 @@ export function Link({ children, href }: Props) {
           href={href}
           target="_blank"
           rel="noreferrer nofollow"
-          className={clsx("link")}
+          className={clsx(
+            "mdx-inline-link",
+            "inline-flex max-w-full items-center gap-1.5 align-middle",
+          )}
         >
-          {children}
-          <ExternalLink />
+          <span className="min-w-0 break-words">{children}</span>
+          <ExternalLink
+            className="h-3.5 w-3.5 shrink-0 opacity-80"
+            aria-hidden
+          />
         </a>
       );
     case "mail":
       return (
-        <a href={href} className={clsx("link")}>
-          <MailIcon />
-          {children}
+        <a
+          href={href}
+          className={clsx(
+            "mdx-inline-link",
+            "inline-flex max-w-full items-center gap-1.5 align-middle",
+          )}
+        >
+          <MailIcon className="h-3.5 w-3.5 shrink-0 opacity-80" aria-hidden />
+          <span className="min-w-0 break-words">{children}</span>
         </a>
       );
     case "hash":
       return (
-        <a href={href} className={clsx("link")}>
+        <a href={href} className={clsx("mdx-inline-link")}>
           {children}
         </a>
       );
     default:
       return (
-        <NextLink href={href} className={clsx("link")}>
+        <NextLink href={href} className={clsx("mdx-inline-link")}>
           {children}
         </NextLink>
       );

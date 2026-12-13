@@ -1,110 +1,152 @@
-import clsx from "clsx";
-import useSound from "use-sound";
+import { Dialog } from "@headlessui/react";
+import { AnimatePresence, m } from "framer-motion";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
 
+import { MenuIcon, XIcon } from "@/components/Icons";
 import NavIconSearch from "@/components/navigations/NavIconSearch";
 import NavIconThemeToggle from "@/components/navigations/NavIconThemeToggle";
-import NavLink from "@/components/navigations/NavLink";
 import NavLogo from "@/components/navigations/NavLogo";
 
-import useOnScroll from "@/hooks/useOnScroll";
+import { normalizeRoutePath } from "@/helpers/url";
 
-const clickSfx = "/assets/sounds/click.mp3";
+import { siteNavigation } from "@/constants/navigation";
 
-function Navbar() {
-  const isScrolled = useOnScroll(0);
+function Navigation() {
+  const router = useRouter();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  const [playClickSound] = useSound(clickSfx, { preload: true });
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [router.asPath]);
+
+  // 滚动感知：超过 8px 时激活毛玻璃效果
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 8);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const warmRoutes = ["/", ...siteNavigation.map((item) => item.href)];
+
+    warmRoutes.forEach((href) => {
+      router.prefetch(href);
+    });
+  }, [router]);
+
+  const currentPath = normalizeRoutePath(router.pathname);
 
   return (
-    <header
-      className={clsx("fixed top-0 right-0 left-0 z-[1000]", "fm:absolute")}
-    >
-      <div
-        className={clsx(
-          "fixed inset-0 h-16",
-          [
-            isScrolled === true && [
-              "border-divider-light border-b bg-white/70 backdrop-blur",
-              "dark:border-divider-dark dark:bg-slate-900/80",
-            ],
-          ],
-          "fm:hidden",
-        )}
-      />
-      <div className={clsx("h-2", [isScrolled === true && ["-mt-2"]])} />
-      <div className={clsx("content-wrapper-max", "mx-auto max-w-[88rem]")}>
-        <div
-          className={clsx(
-            "relative z-50 flex h-16 items-center justify-between px-2 text-sm",
-            "md:px-4",
-          )}
-        >
-          {/* 左侧 LOGO */}
-          <nav className={clsx("flex items-center")} data-accent="violet">
-            <NavLogo href="/" title="Home" />
-          </nav>
+    <>
+      <header className={`nav-shell ${isScrolled ? "nav-shell--scrolled" : ""}`}>
+        <div className="nav-shell__inner">
+          <div className="flex items-center gap-6">
+            <NavLogo href="/" title="首页" />
 
-          {/* 中间导航菜单 */}
-          <div className={clsx("flex flex-grow justify-center")}>
-            <ul className={clsx("flex items-center", "md:gap-1")}>
-              <li>
-                <NavLink
-                  title="图书"
-                  href="/media?category=book"
-                  onClick={() => playClickSound()}
-                />
-              </li>
-              <li>
-                <NavLink
-                  title="工具"
-                  href="/tools"
-                  onClick={() => playClickSound()}
-                />
-              </li>
-              <li>
-                <NavLink
-                  title="博客"
-                  href="/blog"
-                  onClick={() => playClickSound()}
-                />
-              </li>
-              <li>
-                <NavLink
-                  title="推荐"
-                  href="/recommend"
-                  onClick={() => playClickSound()}
-                />
-              </li>
-              <li>
-                <NavLink
-                  title="致谢"
-                  href="/credits"
-                  onClick={() => playClickSound()}
-                />
-              </li>
-            </ul>
+            <nav className="nav-links">
+              {siteNavigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={[
+                    "nav-link",
+                    currentPath === normalizeRoutePath(item.href) ? "nav-link--active" : "",
+                  ].join(" ")}
+                >
+                  {item.title}
+                </Link>
+              ))}
+            </nav>
           </div>
 
-          {/* 右侧图标 */}
-          <ul className={clsx("flex items-center")}>
-            <li className={clsx("hidden", "sm:block")}>
-              <div
-                className={clsx(
-                  "ml-2 mr-4 h-3 w-[1px] bg-slate-200",
-                  "dark:bg-slate-700",
-                )}
-              />
-            </li>
-            <li className={clsx("mr-2")}>
-              <NavIconSearch />
-            </li>
-            <li className={clsx("mr-2")}>
-              <NavIconThemeToggle />
-            </li>
-          </ul>
+          <div className="flex items-center gap-1">
+            <NavIconSearch />
+            <NavIconThemeToggle />
+            <button
+              type="button"
+              className="nav-mobile-toggle"
+              aria-label={isMenuOpen ? "关闭菜单" : "打开菜单"}
+              aria-expanded={isMenuOpen}
+              onClick={() => {
+                setIsMenuOpen(true);
+              }}
+            >
+              <MenuIcon className="h-5 w-5" />
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      <AnimatePresence>
+        {isMenuOpen && (
+          <Dialog
+            static
+            open={isMenuOpen}
+            onClose={setIsMenuOpen}
+            className="nav-drawer nav-drawer--open"
+          >
+            <m.div
+              className="nav-drawer__overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMenuOpen(false)}
+            />
+
+            <m.div
+              className="nav-drawer__panel"
+              initial={{ opacity: 0, y: "100%" }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: "100%" }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
+                  导航
+                </span>
+                <button
+                  type="button"
+                  className="nav-action-btn"
+                  aria-label="关闭菜单"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                  }}
+                >
+                  <XIcon className="h-5 w-5" />
+                </button>
+              </div>
+
+              <nav className="nav-drawer__links">
+                {siteNavigation.map((item) => {
+                  const itemPath = normalizeRoutePath(item.href);
+                  const isCurrent = itemPath === currentPath;
+
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={[
+                        "nav-drawer__link",
+                        isCurrent ? "bg-[var(--color-bg-tertiary)] text-[var(--color-text-primary)] font-semibold" : "",
+                      ].join(" ")}
+                    >
+                      {item.title}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </m.div>
+          </Dialog>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
-export default Navbar;
+
+export default Navigation;

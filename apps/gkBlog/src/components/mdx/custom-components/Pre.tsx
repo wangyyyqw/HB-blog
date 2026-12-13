@@ -13,7 +13,7 @@ const parseBoolean = (value: string): boolean => {
     return false;
   }
 
-  return false;
+  return true;
 };
 
 export type PreProps = DetailedHTMLProps<
@@ -51,6 +51,7 @@ export function Pre({
 
   return (
     <Code
+      title={title}
       withFooter={withFooter}
       withCopyButton={copy}
       lines={Number(lines)}

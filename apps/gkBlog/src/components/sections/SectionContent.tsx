@@ -10,7 +10,9 @@ function SectionContent({ children }: PropsWithChildren) {
         "dark:border-divider-dark"
       )}
     >
-      <div className={clsx("content-wrapper pb-20")}>{children}</div>
+      <div className={clsx("content-wrapper pb-20")}>
+        <div className="glass-panel px-5 py-6 md:px-8 md:py-8">{children}</div>
+      </div>
     </div>
   );
 }

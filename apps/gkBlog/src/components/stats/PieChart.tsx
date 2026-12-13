@@ -2,16 +2,22 @@ interface PieChartProps {
   data: Array<{ category: string; count: number }>;
 }
 
+/* 报纸套色盘：朱红、油墨、灰墨、淡朱 */
+const SLICE_COLORS = [
+  "var(--color-accent)",
+  "var(--color-text-secondary)",
+  "var(--color-text-muted)",
+  "var(--color-accent-muted)",
+];
+
 function PieChart({ data }: PieChartProps) {
   const total = data.reduce((sum, item) => sum + item.count, 0);
   const sortedData = [...data].sort((a, b) => b.count - a.count);
 
-  // 固定的4种颜色
-  const colors = ["#e34c26", "#f1e05a", "#2b7489", "#3572A5"];
-
   return (
-    <div className="flex flex-row items-center w-full justify-between gap-4 -mt-5">
-      <div className="relative w-[140px] h-[140px] md:w-80 md:h-80 flex-shrink-0">
+    <div className="flex flex-col sm:flex-row items-center sm:items-center w-full gap-4 sm:gap-6">
+      {/* 饼图 */}
+      <div className="relative w-[120px] h-[120px] sm:w-48 sm:h-48 flex-shrink-0">
         <svg className="w-full h-full" viewBox="0 0 100 100">
           {sortedData.map(({ category, count }, index) => {
             const percentage = (count / total) * 100;
@@ -45,23 +51,50 @@ function PieChart({ data }: PieChartProps) {
               <path
                 key={category}
                 d={d}
-                fill={colors[index % colors.length]}
+                fill={SLICE_COLORS[index % SLICE_COLORS.length]}
+                stroke="var(--color-bg-secondary)"
+                strokeWidth="1"
                 className="transition-transform hover:scale-105 origin-center"
+                style={{ transformOrigin: "50px 50px" }}
               />
             );
           })}
         </svg>
       </div>
-      <div className="labels space-y-1.5 md:space-y-2 flex-1 min-w-[140px]">
+
+      {/* 图例：紧凑列表 */}
+      <div className="flex-1 min-w-0 w-full space-y-2">
         {sortedData.map(({ category, count }, index) => (
           <div
             key={category}
-            className="flex items-center gap-1.5 md:gap-2 text-sm md:text-base"
-            style={{ color: colors[index % colors.length] }}
+            className="flex items-center gap-2 min-w-0"
           >
-            <span className="text-base md:text-xl">●</span>
-            <span className="whitespace-nowrap">
-              {category}: {count} 篇 ({((count / total) * 100).toFixed(1)}%)
+            <span
+              className="inline-block h-2.5 w-2.5 flex-shrink-0"
+              style={{
+                backgroundColor: SLICE_COLORS[index % SLICE_COLORS.length],
+              }}
+            />
+            <span
+              className="flex-1 min-w-0 break-words text-sm"
+              style={{
+                color: "var(--color-text-secondary)",
+                fontFamily: "var(--font-label)",
+              }}
+            >
+              {category}
+            </span>
+            <span
+              className="flex-shrink-0 font-bold tabular-nums text-sm"
+              style={{ color: "var(--color-text-primary)" }}
+            >
+              {count}
+            </span>
+            <span
+              className="flex-shrink-0 text-xs tabular-nums"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              {((count / total) * 100).toFixed(1)}%
             </span>
           </div>
         ))}

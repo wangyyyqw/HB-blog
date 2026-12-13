@@ -4,31 +4,44 @@ import WithReactions from "@/components/layouts/WithReactions";
 import WithTableOfContents from "@/components/layouts/WithTableOfContents";
 import Head from "@/components/meta/Head";
 import SkipNavigation from "@/components/navigations/SkipNavigation";
-import PageHeader from "@/components/PageHeader";
 
-import { getPostOgImageUrl, getPostStructuredData } from "@/helpers/post";
+import {
+  getPostOgImageUrl,
+  getPostStructuredData,
+} from "@/helpers/post";
 
 import PostFooter from "@/contents-layouts/Post/PostFooter";
-import PostMeta from "@/contents-layouts/Post/PostMeta";
+import PostHeader from "@/contents-layouts/Post/PostHeader";
 
-import type { TPostFrontMatter, TTableOfContents } from "@/types";
+import type { TPostFrontMatter } from "@/types";
 
 interface PostProps {
   frontMatter: TPostFrontMatter;
-  tableOfContents: TTableOfContents;
 }
 
 function Post({
-  frontMatter: { title, description, caption, category, date, lang, tags },
-  tableOfContents,
+  frontMatter: {
+    title,
+    description,
+    caption,
+    category,
+    date,
+    lang,
+    tags,
+    cover,
+    wordCount = 0,
+    listed = true,
+  },
   children = null,
 }: PropsWithChildren<PostProps>) {
+  const postEyebrow = caption || category;
   const postOgImages = getPostOgImageUrl({
     category: caption || category,
     title,
     date,
     lang,
     tags,
+    cover,
   });
 
   const structuredData = getPostStructuredData({
@@ -44,6 +57,7 @@ function Post({
         title={title}
         description={description}
         ogImage={postOgImages.default}
+        noindex={!listed}
       />
       {/* JSON-LD 结构化数据 */}
       <script
@@ -52,11 +66,24 @@ function Post({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <SkipNavigation />
-      <PageHeader title={title} description={description} caption={caption} />
-      <PostMeta date={date} lang={lang} category={category} tags={tags} />
-      <WithTableOfContents tableOfContents={tableOfContents}>
+      <PostHeader
+        title={title}
+        description={description}
+        eyebrow={postEyebrow}
+        date={date}
+        lang={lang}
+        tags={tags}
+        wordCount={wordCount}
+      />
+      <WithTableOfContents
+        deferComments
+        showReadingProgress
+        commentsEyebrow="讨论"
+        commentsTitle="参与讨论"
+        commentsDescription="如果你踩过类似的坑、补过更好的方案，欢迎在这里接着往下写。"
+      >
         {children}
-        <PostFooter tags={tags} category={category} />
+        <PostFooter category={category} title={title} description={description} />
       </WithTableOfContents>
       <WithReactions />
     </>

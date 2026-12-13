@@ -5,9 +5,9 @@ function Update() {
   return (
     <Page
       frontMatter={{
-        title: "gkBlog 主题更新日志",
-        description: "此页面是 gkBlog 主题的更新日志，记录了此网站的生命历程。",
-        caption: "Theme Update Log",
+        title: "主题更新日志",
+        description: "查看主题功能与内容维护方式的变化。",
+        caption: "更新日志",
       }}
     >
       <UpdateContents />

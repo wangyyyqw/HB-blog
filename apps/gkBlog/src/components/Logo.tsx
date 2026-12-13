@@ -1,32 +1,39 @@
 import clsx from "clsx";
+import Image from "next/image";
 
-interface LogoProps {
-  active?: boolean;
-}
-
-function Logo({ active = false }: LogoProps) {
+function Logo() {
   return (
-    <div className={clsx("flex items-center gap-1.5 font-[1000] leading-none")}>
+    <div className={clsx("flex items-center gap-2.5 font-bold leading-none")}>
       <div
         className={clsx(
-          "flex h-12 w-12 items-center justify-center rounded-xl",
-          "sm:h-10 sm:w-10 sm:rounded-lg"
+          "flex h-9 w-9 items-center justify-center overflow-hidden",
         )}
+        style={{
+          border: "1.5px solid var(--color-ink)",
+          borderRadius: "var(--radius-full)",
+        }}
       >
-        <img
-          src="/assets/images/coverImage.jpg"
+        <Image
+          src="/assets/images/cover.jpg"
           alt="Logo"
-          className={clsx(
-            "h-full w-full object-cover rounded-xl",
-            "sm:rounded-lg"
-          )}
+          width={48}
+          height={48}
+          className={clsx("h-full w-full object-cover")}
+          priority
         />
       </div>
-      <div className={clsx("-mt-1 hidden text-xl", "sm:block")}>
-        <span className={clsx("text-accent-600", "dark:text-accent-500")}>
-          蠢卷栖萤
-        </span>
-      </div>
+      <span
+        className={clsx(
+          "whitespace-nowrap text-base tracking-[-0.03em] sm:text-lg",
+        )}
+        style={{
+          fontFamily: "var(--font-display)",
+          fontWeight: 700,
+          color: "var(--color-text-primary)",
+        }}
+      >
+        {process.env.NEXT_PUBLIC_SITE_NAME || "HB Blog"}
+      </span>
     </div>
   );
 }

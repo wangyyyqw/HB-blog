@@ -1,3 +1,6 @@
+import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+import slug from "slug";
+
 import { NpmIcon, PnpmIcon, YarnIcon } from "@/components/Icons";
 import {
   CssIcon,
@@ -10,13 +13,29 @@ import {
   TypeScriptIcon,
 } from "@/components/IconsFile";
 
-import type { ReactElement, ReactNode } from "react";
+function getTextContent(children: ReactNode): string {
+  if (typeof children === "string" || typeof children === "number") {
+    return String(children);
+  }
+
+  if (Array.isArray(children)) {
+    return children.map((child) => getTextContent(child)).join("");
+  }
+
+  if (isValidElement<{ children?: ReactNode }>(children)) {
+    return getTextContent(children.props.children);
+  }
+
+  return "";
+}
 
 export function getSlug(children: ReactNode): string {
-  if (typeof children === "string") {
-    return encodeURIComponent(children.toLowerCase().replace(/\s+/g, "-"));
-  }
-  return "";
+  const title = Children.toArray(children)
+    .map((child) => getTextContent(child))
+    .join("")
+    .trim();
+
+  return title ? slug(title, { lower: true }) : "";
 }
 
 export const urlType = (url: string) => {

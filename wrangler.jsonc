@@ -1,7 +1,15 @@
 {
   "name": "gkblog",
+  "main": "./worker/index.ts",
   "compatibility_date": "2025-12-25",
   "assets": {
     "directory": "./apps/gkBlog/out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/img", "/img/*"]
   },
+  "observability": {
+    "enabled": true
+  }
 }

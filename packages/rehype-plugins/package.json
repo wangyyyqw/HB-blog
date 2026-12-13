@@ -18,7 +18,7 @@
   "devDependencies": {
     "eslint-config-typescript": "workspace:*",
     "tsconfig": "workspace:*",
-    "tsup": "^8.4.0",
+    "tsup": "^8.5.1",
     "unified": "^11.0.5"
   }
 }

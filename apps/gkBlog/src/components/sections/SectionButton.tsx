@@ -20,13 +20,13 @@ export function SectionButton({
   return (
     <button
       type="button"
+      data-ripple
       className={clsx(
-        "flex flex-1 items-center gap-4 rounded-2xl border-2 bg-white p-2 text-left lg:p-4",
-        "dark:bg-slate-900",
-        active
-          ? ["border-accent-400", "dark:border-accent-400"]
-          : ["border-divider-light ", "dark:border-divider-dark"],
+        "glass-action-card flex flex-1 items-center gap-4 border p-2 text-left lg:p-4",
       )}
+      style={{
+        borderColor: active ? "var(--color-accent)" : "var(--color-border)",
+      }}
       onClick={onClick}
     >
       {icon && (
@@ -34,10 +34,10 @@ export function SectionButton({
           className={clsx(
             "hidden w-24 shrink-0 justify-center text-center text-7xl font-black",
             "xl:flex",
-            active
-              ? ["text-accent-600", "dark:text-accent-400"]
-              : ["text-slate-400", "dark:text-slate-600"],
           )}
+          style={{
+            color: active ? "var(--color-accent)" : "var(--color-text-muted)",
+          }}
         >
           {icon}
         </span>
@@ -47,10 +47,10 @@ export function SectionButton({
         <span
           className={clsx(
             "block text-center font-bold lg:text-start",
-            active
-              ? ["text-accent-600", "dark:text-accent-400"]
-              : ["text-slate-700", "dark:text-slate-200"],
           )}
+          style={{
+            color: active ? "var(--color-accent)" : "var(--color-text-primary)",
+          }}
         >
           {title}
         </span>
@@ -58,9 +58,9 @@ export function SectionButton({
         {description && (
           <span
             className={clsx(
-              "mt-1 hidden text-sm text-slate-600 lg:block",
-              "dark:text-slate-400",
-            )}
+            "mt-1 hidden text-sm lg:block",
+          )}
+          style={{ color: "var(--color-text-secondary)" }}
           >
             {description}
           </span>
@@ -79,21 +79,21 @@ export function SectionButtonSmall({
   return (
     <button
       type="button"
-      className={clsx("flex flex-col items-center rounded-xl p-2 text-sm", [
-        active
-          ? ["text-accent-600", "dark:text-accent-400"]
-          : ["text-slate-400", "dark:text-slate-600"],
-      ])}
+      data-ripple
+      className={clsx("flex flex-col items-center p-2 text-sm")}
+      style={{
+        color: active ? "var(--color-accent)" : "var(--color-text-muted)",
+      }}
       onClick={onClick}
     >
       <span className={clsx("text-4xl font-black")}>{icon}</span>
       <span
         className={clsx(
           "font-medium",
-          active
-            ? ["text-accent-600", "dark:text-accent-400"]
-            : ["text-slate-500", "dark:text-slate-400"],
         )}
+        style={{
+          color: active ? "var(--color-accent)" : "var(--color-text-muted)",
+        }}
       >
         {title}
       </span>

@@ -12,6 +12,7 @@ function useFocusMode() {
         setFocusModeState(JSON.parse(stored));
       }
     } catch (e) {
+      // eslint-disable-next-line no-console
       console.error("Failed to read focus mode from local storage", e);
     }
   }, []);
@@ -22,6 +23,7 @@ function useFocusMode() {
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newValue));
       } catch (e) {
+        // eslint-disable-next-line no-console
         console.error("Failed to write focus mode to local storage", e);
       }
       return newValue;
